@@ -1,0 +1,80 @@
+/* 1. Keyframes Sinkron untuk Foto & Teks */
+@keyframes smoothRevealBg {
+  0% {
+    opacity: 0;
+    transform: scale(1.15);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes smoothRevealText {
+  0% {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 2. Box Atas (Container Foto) */
+body.elementor-page-8473 .elementor-8473 > .e-con:nth-of-type(2) > .e-con:first-child,
+body.elementor-page-8473 .elementor-8473 > .e-con:nth-of-type(2) > .e-con-inner > .e-con:first-child {
+  position: relative !important;
+  overflow: hidden !important;
+  background-image: none !important;
+}
+
+/* Layer Foto (Posisi Awal: Sembunyi & Zoom 1.15 sebelum cover dibuka) */
+body.elementor-page-8473 .elementor-8473 > .e-con:nth-of-type(2) > .e-con:first-child::before,
+body.elementor-page-8473 .elementor-8473 > .e-con:nth-of-type(2) > .e-con-inner > .e-con:first-child::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  background-image: url('refli-anna/Lotus\ latte.jpg') !important;
+  background-size: cover !important;
+  background-position: center top !important;
+  background-repeat: no-repeat !important;
+  z-index: 0 !important;
+  opacity: 0;
+  transform: scale(1.15);
+  will-change: transform, opacity !important;
+}
+
+/* Jalankan Animasi Foto SAAT tombol Buka Undangan diklik */
+body.undangan-dibuka.elementor-page-8473 .elementor-8473 > .e-con:nth-of-type(2) > .e-con:first-child::before,
+body.undangan-dibuka.elementor-page-8473 .elementor-8473 > .e-con:nth-of-type(2) > .e-con-inner > .e-con:first-child::before {
+  animation: smoothRevealBg 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+}
+
+/* Pastikan isi di dalam box atas berada di atas layer foto */
+body.elementor-page-8473 .elementor-8473 > .e-con:nth-of-type(2) > .e-con:first-child > *,
+body.elementor-page-8473 .elementor-8473 > .e-con:nth-of-type(2) > .e-con-inner > .e-con:first-child > * {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+/* 3. Area Teks Bawah ("Refli & Anna") */
+body.elementor-page-8473 .elementor-8473 > .e-con:nth-of-type(2) > .e-con:nth-child(2),
+body.elementor-page-8473 .elementor-8473 > .e-con:nth-of-type(2) > .e-con-inner > .e-con:nth-child(2) {
+  background-image: none !important;
+  background-color: #f8f3ec !important;
+}
+
+/* Posisi Awal Teks: Sembunyi di bawah sebelum cover dibuka */
+body.elementor-page-8473 .elementor-8473 > .e-con:nth-of-type(2) > .e-con:nth-child(2) .elementor-widget,
+body.elementor-page-8473 .elementor-8473 > .e-con:nth-of-type(2) > .e-con-inner > .e-con:nth-child(2) .elementor-widget {
+  opacity: 0;
+  transform: translateY(25px);
+  will-change: transform, opacity !important;
+}
+
+/* Jalankan Animasi Teks SAAT tombol Buka Undangan diklik */
+body.undangan-dibuka.elementor-page-8473 .elementor-8473 > .e-con:nth-of-type(2) > .e-con:nth-child(2) .elementor-widget,
+body.undangan-dibuka.elementor-page-8473 .elementor-8473 > .e-con:nth-of-type(2) > .e-con-inner > .e-con:nth-child(2) .elementor-widget {
+  animation: smoothRevealText 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+}
