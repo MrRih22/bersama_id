@@ -7,277 +7,885 @@
     <meta name="mobile-web-app-capable" content="yes"/>
     <meta name="apple-mobile-web-app-capable" content="yes"/>
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
-    
+
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Demo Cinema Theme">
-    <meta property="og:url" content="https://bersama-id.netlify.app">
+    <meta property="og:title" content="Clara & Yoga - Cinema Theme">
+    <meta property="og:url" content="https://bersamaid.netlify.app">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Demo Cinema Theme">
-    <meta name="description" content="Selasa, 01 September 2026">
-    <meta property="og:description" content="Selasa, 01 September 2026">
-    <meta name="twitter:description" content="Selasa, 01 September 2026">
+    <meta name="twitter:title" content="Clara & Yoga - Cinema Theme">
+    <meta name="description" content="Undangan Pernikahan Clara & Yoga - Selasa, 01 September 2026">
+    <meta property="og:description" content="Undangan Pernikahan Clara & Yoga - Selasa, 01 September 2026">
+    <meta name="twitter:description" content="Undangan Pernikahan Clara & Yoga - Selasa, 01 September 2026">
     <meta property="og:image" content="https://cdn.kitanikah.in/design/1d8a3b41-2979-4130-869a-6c1d56af8d42.webp">
     <meta property="og:image:secure_url" content="https://cdn.kitanikah.in/design/1d8a3b41-2979-4130-869a-6c1d56af8d42.webp">
-    <meta property="og:image:type" content="image/jpeg">
-    <meta property="og:image:alt" content="Demo Cinema">
+    <meta property="og:image:type" content="image/webp">
+    <meta property="og:image:alt" content="Clara & Yoga Cinema">
     <meta name="twitter:image" content="https://cdn.kitanikah.in/design/1d8a3b41-2979-4130-869a-6c1d56af8d42.webp">
-    
+
     <link rel="icon" type="image/png" href="https://i.ibb.co.com/5WjfCxsL/Chat-GPT-Image-26-Agu-2026-10-49-42.png" sizes="96x96"/>
     <link rel="icon" type="image/svg+xml" href="https://i.ibb.co.com/5WjfCxsL/Chat-GPT-Image-26-Agu-2026-10-49-42.png"/>
     <link rel="shortcut icon" href="https://i.ibb.co.com/5WjfCxsL/Chat-GPT-Image-26-Agu-2026-10-49-42.png"/>
-    <link rel="apple-touch-icon" sizes="180x180" href="https://demo.kitanikah.in/icons/apple-touch-icon.png"/>
-    <link rel="manifest" href="https://demo.kitanikah.in/icons/site.webmanifest"/>
+    <link rel="apple-touch-icon" sizes="180x180" href="https://i.ibb.co.com/5WjfCxsL/Chat-GPT-Image-26-Agu-2026-10-49-42.png"/>
     <meta name="theme-color" content="#090909"/>
-    
-    <title>Demo Cinema Theme - Bersama.id</title>
-    
+
+    <title>Clara & Yoga - Bersama.id</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <style>
         :root {
             --background-intro: url('https://cdn.kitanikah.in/cover/design/netflix/f56725b4-7f6c-4c9e-8f55-dd627338b1aa.webp');
             --background-outro: url('https://cdn.kitanikah.in/cover/design/netflix/d052455b-053c-4d3c-8fc3-781d025b62eb.webp');
             --surface: #090909;
+            --card: #141414;
+            --line: rgba(255, 255, 255, 0.14);
             --ink: #f5f5f5;
             --muted: #b8b8b8;
             --accent: #e50914;
+            --accent-tint: #ff3b46;
             --avatar: #1f8bff;
         }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            background-color: var(--surface);
+            color: var(--ink);
+            font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Background Desktop */
+        #desktop-cover {
+            display: none;
+        }
+
+        @media (min-width: 1024px) {
+            #desktop-cover {
+                position: fixed;
+                top: 0;
+                bottom: 0;
+                left: 0;
+                right: 460px;
+                z-index: 1;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                overflow: hidden;
+                background-color: #ffffff;
+                color: #1a1a1a;
+            }
+        }
+
+        /* Main Mobile Frame */
+        #app-main {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 460px;
+            height: 100dvh;
+            margin: 0 auto;
+            overflow: hidden;
+            background-color: var(--surface);
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.75);
+        }
+
+        @media (min-width: 1024px) {
+            #app-main {
+                margin: 0 0 0 auto;
+            }
+        }
+
+        #main {
+            position: absolute;
+            inset: 0;
+            overflow-y: auto;
+            overflow-x: hidden;
+            scrollbar-width: none;
+            scroll-behavior: smooth;
+        }
+
+        #main::-webkit-scrollbar {
+            display: none;
+        }
+
+        section {
+            position: relative;
+            padding: 24px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            background: rgba(229, 9, 20, 0.16);
+            color: var(--accent-tint);
+            border: 1px solid rgba(229, 9, 20, 0.35);
+        }
+
+        .section-head h2 {
+            margin: 6px 0 0 0;
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+        }
+
+        /* Hero */
+        .stream-hero {
+            position: relative;
+            min-height: 92dvh;
+            padding: 0;
+            display: flex;
+            align-items: flex-end;
+            background-image: var(--background-intro);
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(9, 9, 9, 0.35) 0%,
+                rgba(9, 9, 9, 0.55) 45%,
+                rgba(9, 9, 9, 0.96) 100%
+            );
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            padding: 36px 20px 28px 20px;
+        }
+
+        .hero-content h1 {
+            margin: 10px 0 6px 0;
+            font-family: "Bebas Neue", sans-serif;
+            font-size: 56px;
+            line-height: 0.98;
+            letter-spacing: 0.03em;
+            color: #ffffff;
+        }
+
+        .hero-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .hero-meta span {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--muted);
+            background: rgba(255, 255, 255, 0.08);
+            padding: 2px 7px;
+            border-radius: 4px;
+        }
+
+        .hero-content p {
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #e4e4e4;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .play-btn, .info-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+        }
+
+        .play-btn {
+            background: #ffffff;
+            color: #090909;
+        }
+
+        .info-btn {
+            background: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        /* Cast */
+        .grid {
+            display: grid;
+        }
+
+        .grid-cols-2 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .gap-2 { gap: 8px; }
+        .gap-3 { gap: 12px; }
+
+        .cast-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 10px;
+        }
+
+        .cast-card img {
+            width: 100%;
+            aspect-ratio: 5 / 6;
+            object-fit: cover;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .cast-role {
+            display: inline-block;
+            margin: 10px 0 4px 0;
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            background: rgba(229, 9, 20, 0.18);
+            color: var(--accent-tint);
+        }
+
+        .cast-card h3 {
+            margin: 2px 0 4px 0;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .cast-family {
+            margin: 0;
+            font-size: 12px;
+            line-height: 1.45;
+            color: var(--muted);
+        }
+
+        /* Quote */
+        .quote-band {
+            position: relative;
+            background: linear-gradient(135deg, #1a0608 0%, #0d0d0d 65%, #19090b 100%);
+            text-align: center;
+        }
+
+        .quote-band p {
+            margin: 0 0 10px 0;
+            font-size: 15px;
+            font-style: italic;
+            line-height: 1.7;
+            color: #f3f3f3;
+        }
+
+        .quote-band span {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--accent-tint);
+        }
+
+        /* Countdown */
+        .countdown-panel {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 14px 10px;
+            text-align: center;
+        }
+
+        .countdown-item span {
+            display: block;
+            font-family: "Bebas Neue", sans-serif;
+            font-size: 32px;
+            line-height: 1;
+            color: var(--accent-tint);
+        }
+
+        .countdown-item small {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        /* Events */
+        .event-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .event-label {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--accent-tint);
+            margin-bottom: 6px;
+        }
+
+        .event-card h3 {
+            margin: 0 0 6px 0;
+            font-size: 16px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--ink);
+        }
+
+        .event-time {
+            margin: 0 0 10px 0;
+            font-size: 13px;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .event-place {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .event-address {
+            margin: 4px 0 12px 0;
+            font-size: 13px;
+            line-height: 1.5;
+            color: var(--muted);
+        }
+
+        .map-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 14px;
+            border-radius: 8px;
+            background: var(--accent);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* Storyline */
+        .story-row {
+            display: grid;
+            grid-template-columns: 28px 96px 1fr;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border-radius: 10px;
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            cursor: pointer;
+            margin-bottom: 8px;
+        }
+
+        .story-num {
+            font-family: "Bebas Neue", sans-serif;
+            font-size: 20px;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        .story-thumb {
+            position: relative;
+            width: 96px;
+            height: 64px;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .story-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .story-row h3 {
+            margin: 0 0 4px 0;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .story-row p {
+            margin: 0;
+            font-size: 12px;
+            line-height: 1.4;
+            color: var(--muted);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .gallery-grid figure {
+            margin: 0;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            aspect-ratio: 1 / 1;
+            cursor: pointer;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Form & Guest Book */
+        .guest-form {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 14px;
+        }
+
+        .input-dark, .textarea-dark {
+            width: 100%;
+            background: #0d0d0d;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 11px 12px;
+            color: var(--ink);
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .input-dark:focus, .textarea-dark:focus {
+            border-color: var(--accent);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 8px;
+            background: var(--accent);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Gift */
+        .gift-toggle {
+            background: var(--card);
+            color: var(--ink);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .gift-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 14px;
+            background: #f4f4f4;
+            padding: 14px;
+            color: #111111;
+            margin-bottom: 10px;
+        }
+
+        .address-card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 14px;
+        }
+
+        /* Outro */
+        .outro-scene {
+            position: relative;
+            min-height: 62dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background-image: var(--background-outro);
+            background-size: cover;
+            background-position: center;
+            padding-bottom: 72px;
+        }
+
+        .outro-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(9, 9, 9, 0.78);
+        }
+
+        .outro-content {
+            position: relative;
+            z-index: 2;
+            padding: 16px;
+        }
+
+        .outro-content h3 {
+            margin: 6px 0 10px 0;
+            font-family: "Bebas Neue", sans-serif;
+            font-size: 42px;
+            letter-spacing: 0.03em;
+            color: #ffffff;
+        }
+
+        /* Splash Screen */
+        .splash-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 70;
+            width: 100%;
+            max-width: 460px;
+            height: 100dvh;
+            margin: 0 auto;
+            background: #090909;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: opacity 0.45s ease, visibility 0.45s ease;
+        }
+
+        @media (min-width: 1024px) {
+            .splash-screen {
+                margin: 0 0 0 auto;
+            }
+        }
+
+        .splash-logo {
+            margin: 0 0 18px 0;
+            font-family: "Bebas Neue", sans-serif;
+            font-size: 46px;
+            letter-spacing: 0.08em;
+            color: var(--accent);
+        }
+
+        .splash-profiles p {
+            margin: 0 0 16px 0;
+            font-size: 16px;
+            color: #e5e5e5;
+        }
+
+        .splash-profile {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .splash-profile-icon {
+            width: 84px;
+            height: 84px;
+            border-radius: 12px;
+            background: var(--avatar);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid transparent;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .splash-profile:hover .splash-profile-icon {
+            border-color: #ffffff;
+            transform: scale(1.04);
+        }
+
+        .splash-profile-face {
+            width: 34px;
+            height: 34px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.9);
+            position: relative;
+        }
+
+        /* Floating Buttons */
+        .float-btn {
+            position: fixed;
+            right: 16px;
+            z-index: 60;
+            width: 46px;
+            height: 46px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: var(--card);
+            color: var(--ink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+        }
+
+        @media (min-width: 1024px) {
+            .float-btn {
+                right: 22px;
+            }
+        }
+
+        #guest-pass-toggle {
+            bottom: 76px;
+        }
+
+        #backsound-toggle {
+            bottom: 20px;
+        }
+
+        /* Modals */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 80;
+            width: 100%;
+            max-width: 460px;
+            height: 100dvh;
+            margin: 0 auto;
+            background: rgba(0, 0, 0, 0.84);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        @media (min-width: 1024px) {
+            .modal-overlay {
+                margin: 0 0 0 auto;
+            }
+        }
+
+        .modal-card {
+            position: relative;
+            width: 100%;
+            max-width: 350px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: -38px;
+            right: 0;
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .hidden {
+            display: none !important;
+        }
     </style>
-    
-    <link rel="stylesheet" crossorigin href="https://demo.kitanikah.in/storage/templates/netflix/index-mrPWB4Gl.css">
-    <script type="module" crossorigin src="https://demo.kitanikah.in/storage/templates/netflix/index-Dve8GxeL.js"></script>
 </head>
 <body>
-    
+
     <!-- BACKGROUND DESKTOP -->
-    <aside id="desktop-cover" class="hidden lg:flex fixed top-0 bottom-0 left-0 right-[460px] z-[1] items-center justify-center overflow-hidden bg-white text-[#1a1a1a]">
-        <div aria-hidden="true" class="pointer-events-none absolute inset-0 flex items-center justify-center">
-            <span class="select-none text-[40vh] font-semibold leading-none tracking-[0.08em] text-[var(--accent)] opacity-[0.08]" style="font-family:'Cormorant Garamond',serif">C &nbsp;Y </span>
+    <aside id="desktop-cover">
+        <div style="position:relative;z-index:10;display:flex;flex-direction:column;align-items:center;padding:0 64px;text-align:center;">
+            <p style="margin:0;font-size:12px;font-weight:600;letter-spacing:0.32em;text-transform:uppercase;color:#9a9a9a;">Undangan Pernikahan</p>
+            <h2 style="margin:24px 0;font-size:clamp(3rem,5.5vw,5.5rem);font-weight:600;line-height:1.05;color:#1a1a1a;font-family:'Cormorant Garamond',serif;">Clara & Yoga</h2>
+            <p style="margin:24px 0 0 0;font-size:14px;letter-spacing:0.28em;text-transform:uppercase;color:#9a9a9a;">Selasa, 01 September 2026</p>
         </div>
-        <div class="relative z-10 flex flex-col items-center px-16 text-center">
-            <p class="m-0 text-[12px] font-semibold uppercase tracking-[0.32em] text-[#9a9a9a]">Undangan Pernikahan </p>
-            <h2 class="my-6 text-[clamp(3rem,5.5vw,5.5rem)] font-semibold leading-[1.05] text-[#1a1a1a]" style="font-family:'Cormorant Garamond',serif">Clara &amp; Yoga </h2>
-            <p class="m-0 mt-6 text-sm uppercase tracking-[0.28em] text-[#9a9a9a]">Selasa, 01 September 2026</p>
-        </div>
-        <div class="absolute bottom-16 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1.5">
-            <span class="text-[10px] font-medium uppercase tracking-[0.28em] text-[#9a9a9a]">Powered by</span>
-            <!-- Logo Bersama.id -->
-            <img src="https://i.ibb.co.com/4nh5BC5n/Gemini-Generated-Image-om2ne3om2ne3om2n.jpg" alt="Bersama.id" class="h-8 w-auto opacity-90"/>
+        <div style="position:absolute;bottom:64px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;">
+            <span style="font-size:10px;font-weight:500;letter-spacing:0.28em;text-transform:uppercase;color:#9a9a9a;">Powered by</span>
+            <img src="https://i.ibb.co.com/4nh5BC5n/Gemini-Generated-Image-om2ne3om2ne3om2n.jpg" alt="Bersama.id" style="height:32px;width:auto;opacity:0.9;border-radius:6px;"/>
         </div>
     </aside>
 
     <!-- AREA SMARTPHONE MAIN -->
-    <main class="relative z-[2] mx-auto h-full w-full max-w-[460px] overflow-hidden bg-[var(--surface)] lg:mx-0 lg:ml-auto">
-        <div id="main" class="absolute inset-0 overflow-y-auto overflow-x-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            
+    <main id="app-main">
+        <div id="main">
+
             <!-- 1. HERO SECTION -->
-            <section id="intro" class="stream-hero relative">
+            <section id="intro" class="stream-hero">
                 <div class="hero-overlay"></div>
                 <div class="hero-content">
-                    <div class="mt-1">
-                        <span class="chip inline-flex px-[10px] py-[4px] rounded-full text-[11px] uppercase tracking-[0.12em]" data-sal="slide-down" data-sal-duration="800">Original Series</span>
-                        <h1 data-sal="slide-down" data-sal-duration="1000">
-                            Clara <span class="text-[var(--accent)]">&amp;</span> Yoga 
-                        </h1>
-                        <div class="hero-meta" data-sal="fade" data-sal-duration="1000">
-                            <span class="text-[11px] tracking-[0.08em] uppercase">2026</span>
-                            <span class="text-[11px] tracking-[0.08em] uppercase">Wedding</span>
-                            <span class="text-[11px] tracking-[0.08em] uppercase">HD</span>
-                        </div>
-                        <p data-sal="fade" data-sal-duration="1200">Episode spesial perjalanan cinta kami. Kami mengundang Bapak/Ibu/Saudara/i untuk hadir menyaksikan momen sakral pernikahan kami. </p>
-                        <div class="hero-actions mt-[14px] flex gap-2" data-sal="fade" data-sal-duration="1000">
-                            <button type="button" id="play-now" class="play-btn">
-                                <span class="play-icon" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24" focusable="false">
-                                        <path d="M5.25 5.653c0-1.427 1.529-2.33 2.779-1.643l11.54 6.347c1.295.712 1.295 2.573 0 3.286L8.03 20.99c-1.25.687-2.78-.216-2.78-1.643V5.653Z"/>
-                                    </svg>
-                                </span>
-                                <span>Play</span>
-                            </button>
-                            <button type="button" id="more-info" class="info-btn">
-                                <span class="info-icon" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24" focusable="false">
-                                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
-                                    </svg>
-                                </span>
-                                <span>More Info</span>
-                            </button>
-                        </div>
+                    <span class="chip">Original Series</span>
+                    <h1>Clara <span style="color:var(--accent);">&</span> Yoga</h1>
+                    <div class="hero-meta">
+                        <span>2026</span>
+                        <span>Wedding</span>
+                        <span>HD</span>
+                    </div>
+                    <p>Episode spesial perjalanan cinta kami. Kami mengundang Bapak/Ibu/Saudara/i untuk hadir menyaksikan momen sakral pernikahan kami.</p>
+                    <div class="hero-actions">
+                        <button type="button" id="play-now" class="play-btn">▶ Play</button>
+                        <button type="button" id="more-info" class="info-btn">ⓘ More Info</button>
                     </div>
                 </div>
             </section>
 
             <!-- 2. CAST (MEMPELAI) -->
-            <section id="groom-bride" class="relative container py-[22px] px-4">
-                <div class="section-head mb-[14px]" data-sal="fade" data-sal-duration="900">
-                    <span class="chip inline-flex px-[10px] py-[4px] rounded-full text-[11px] uppercase tracking-[0.12em]">Cast</span>
-                    <h2>Bride &amp; Groom</h2>
+            <section id="groom-bride">
+                <div class="section-head" style="margin-bottom:14px;">
+                    <span class="chip">Cast</span>
+                    <h2>Bride & Groom</h2>
                 </div>
                 <div class="grid grid-cols-2 gap-3">
-                    <article class="cast-card p-0" data-sal="slide-right" data-sal-duration="900">
-                        <img class="block w-full aspect-[5/6] object-cover rounded-[10px]" src="https://cdn.kitanikah.in/sample/template/bride/bride.webp" alt="Clara Ayuningtyas"/>
-                        <p class="cast-role inline-block mt-[10px] px-[8px] py-[3px] rounded text-[10px] uppercase tracking-[0.13em]">The Bride</p>
-                        <h3 class="mt-3 font-bold leading-tight break-words">Clara Ayuningtyas</h3>
-                        <p class="cast-family mt-[6px] text-xs">Putri Bpk. Fajar Pradipta &amp; Ibu Livia Kartika </p>
-                        <div class="mt-2 inline-flex items-center gap-2.5">
-                            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-[var(--muted)] hover:text-[var(--accent)] transition-colors">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
-                                </svg>
-                            </a>
-                        </div>
+                    <article class="cast-card">
+                        <img src="https://cdn.kitanikah.in/sample/template/bride/bride.webp" alt="Clara Ayuningtyas"/>
+                        <p class="cast-role">The Bride</p>
+                        <h3>Clara Ayuningtyas</h3>
+                        <p class="cast-family">Putri Bpk. Fajar Pradipta & Ibu Livia Kartika</p>
                     </article>
-                    <article class="cast-card" data-sal="slide-left" data-sal-duration="1000">
-                        <img class="block w-full aspect-[5/6] object-cover rounded-[10px]" src="https://cdn.kitanikah.in/sample/template/bride/groom.webp" alt="Prayoga Aditya"/>
-                        <p class="cast-role bride inline-block mt-[10px] px-[8px] py-[3px] rounded text-[10px] uppercase tracking-[0.13em]">The Groom</p>
-                        <h3 class="text-[var(--ink)] mt-3 font-bold leading-tight break-words">Prayoga Aditya</h3>
-                        <p class="cast-family mt-[6px] text-xs">Putra Bpk. Arif Nugraha &amp; Ibu Tania Maharani </p>
-                        <div class="mt-2 inline-flex items-center gap-2.5">
-                            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-[var(--muted)] hover:text-[var(--accent)] transition-colors">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
-                                </svg>
-                            </a>
-                        </div>
+                    <article class="cast-card">
+                        <img src="https://cdn.kitanikah.in/sample/template/bride/groom.webp" alt="Prayoga Aditya"/>
+                        <p class="cast-role">The Groom</p>
+                        <h3>Prayoga Aditya</h3>
+                        <p class="cast-family">Putra Bpk. Arif Nugraha & Ibu Tania Maharani</p>
                     </article>
                 </div>
             </section>
 
             <!-- 3. QUOTE AYAT -->
             <section id="al-ayah" class="quote-band">
-                <div class="color-field"></div>
-                <div class="lines-soft"></div>
-                <div class="lines"></div>
-                <div class="edge-overlay"></div>
-                <div class="container px-4 py-[22px]" data-sal="fade" data-sal-duration="1000">
-                    <p>Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang. </p>
-                    <span>QS. Ar-Rum: 21</span>
-                </div>
+                <p>"Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang."</p>
+                <span>QS. Ar-Rum: 21</span>
             </section>
 
             <!-- 4. COUNTDOWN -->
-            <section id="countdown" class="relative py-[22px] px-4">
-                <div data-sal="zoom-in" data-sal-duration="1000">
-                    <div class="countdown-panel" data-countdown="2026-09-01">
-                        <div class="countdown-item">
-                            <span data-part="days">00</span>
-                            <small>Hari</small>
-                        </div>
-                        <div class="countdown-item">
-                            <span data-part="hours">00</span>
-                            <small>Jam</small>
-                        </div>
-                        <div class="countdown-item">
-                            <span data-part="minutes">00</span>
-                            <small>Menit</small>
-                        </div>
-                        <div class="countdown-item">
-                            <span data-part="seconds">00</span>
-                            <small>Detik</small>
-                        </div>
+            <section id="countdown">
+                <div class="countdown-panel">
+                    <div class="countdown-item">
+                        <span id="cd-days">00</span>
+                        <small>Hari</small>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="cd-hours">00</span>
+                        <small>Jam</small>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="cd-minutes">00</span>
+                        <small>Menit</small>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="cd-seconds">00</span>
+                        <small>Detik</small>
                     </div>
                 </div>
             </section>
 
             <!-- 5. SCHEDULE / WAKTU ACARA -->
-            <section id="save-date" class="relative py-[22px] px-4">
-                <div class="section-head mb-[14px]" data-sal="fade" data-sal-duration="900">
-                    <span class="chip inline-flex px-[10px] py-[4px] rounded-full text-[11px] uppercase tracking-[0.12em]">Schedule</span>
+            <section id="save-date">
+                <div class="section-head" style="margin-bottom:14px;">
+                    <span class="chip">Schedule</span>
                     <h2>Save The Date</h2>
                 </div>
-                <div id="events" class="grid gap-[10px]">
-                    <article class="event-card" data-sal="slide-up" data-sal-duration="900">
+                <div id="events" class="grid gap-3">
+                    <article class="event-card">
                         <span class="event-label">Akad Nikah</span>
-                        <h3>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-                                <line x1="16" y1="2" x2="16" y2="6"/>
-                                <line x1="8" y1="2" x2="8" y2="6"/>
-                                <line x1="3" y1="10" x2="21" y2="10"/>
-                            </svg>
-                            Selasa, 01 September 2026 
-                        </h3>
-                        <p class="event-time">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="10"/>
-                                <polyline points="12 6 12 12 16 14"/>
-                            </svg>
-                            08:00 - 10:00 
-                        </p>
+                        <h3>Selasa, 01 September 2026</h3>
+                        <p class="event-time">08:00 - 10:00 WIB</p>
                         <p class="event-place">Masjid Cut Meutia</p>
-                        <p class="event-address">Jl. Taman Cut Mutiah No. 1, Kb. Sirih, Menteng, Jakarta Pusat </p>
-                        <a href="https://maps.app.goo.gl/fqLFfwLMZNSXCYPc9" target="_blank" rel="noreferrer" class="mt-[14px] inline-flex no-underline rounded-lg px-3 py-2 text-[13px] font-bold">Buka Map</a>
+                        <p class="event-address">Jl. Taman Cut Mutiah No. 1, Kb. Sirih, Menteng, Jakarta Pusat</p>
+                        <a href="https://maps.app.goo.gl/fqLFfwLMZNSXCYPc9" target="_blank" rel="noreferrer" class="map-btn">Buka Map</a>
                     </article>
-                    <article class="event-card" data-sal="slide-up" data-sal-duration="1000">
+                    <article class="event-card">
                         <span class="event-label">Resepsi</span>
-                        <h3>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-                                <line x1="16" y1="2" x2="16" y2="6"/>
-                                <line x1="8" y1="2" x2="8" y2="6"/>
-                                <line x1="3" y1="10" x2="21" y2="10"/>
-                            </svg>
-                            Selasa, 01 September 2026 
-                        </h3>
-                        <p class="event-time">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="10"/>
-                                <polyline points="12 6 12 12 16 14"/>
-                            </svg>
-                            11:00 - 14:00 
-                        </p>
+                        <h3>Selasa, 01 September 2026</h3>
+                        <p class="event-time">11:00 - 14:00 WIB</p>
                         <p class="event-place">Smesco Convention Hall</p>
-                        <p class="event-address">Sme Tower, Jl. Gatot Subroto No. Kav. 94 Lt. 4, Pancoran, Jakarta Selatan </p>
-                        <a href="https://maps.app.goo.gl/fqLFfwLMZNSXCYPc9" target="_blank" rel="noreferrer" class="mt-[14px] inline-flex no-underline rounded-lg px-3 py-2 text-[13px] font-bold">Buka Map</a>
+                        <p class="event-address">Sme Tower, Jl. Gatot Subroto No. Kav. 94 Lt. 4, Pancoran, Jakarta Selatan</p>
+                        <a href="https://maps.app.goo.gl/fqLFfwLMZNSXCYPc9" target="_blank" rel="noreferrer" class="map-btn">Buka Map</a>
                     </article>
                 </div>
             </section>
 
             <!-- 6. STORYLINE -->
-            <section id="our-story" class="relative py-[22px] px-4">
-                <div class="section-head mb-[14px]" data-sal="fade" data-sal-duration="900">
-                    <span class="chip inline-flex px-[10px] py-[4px] rounded-full text-[11px] uppercase tracking-[0.12em]">Storyline</span>
+            <section id="our-story">
+                <div class="section-head" style="margin-bottom:14px;">
+                    <span class="chip">Storyline</span>
                     <h2>Our Story</h2>
                 </div>
-                <div id="timeline" class="story-list grid gap-[2px]">
-                    <article class="story-row" data-episode data-sal="slide-right" data-sal-duration="900">
+                <div id="timeline">
+                    <article class="story-row" data-episode-title="Awal Bertemu" data-episode-img="https://cdn.kitanikah.in/sample/template/gallery/prewed-1.webp" data-episode-desc="Kami bertemu di tahun 2019, sebuah pertemuan sederhana yang tak disangka jadi awal cerita panjang.">
                         <span class="story-num">01</span>
                         <div class="story-thumb">
-                            <img src="https://cdn.kitanikah.in/sample/template/gallery/prewed-1.webp"/>
-                            <span class="story-play" aria-hidden="true">
-                                <svg viewBox="0 0 24 24">
-                                    <path d="M5.25 5.653c0-1.427 1.529-2.33 2.779-1.643l11.54 6.347c1.295.712 1.295 2.573 0 3.286L8.03 20.99c-1.25.687-2.78-.216-2.78-1.643V5.653Z"/>
-                                </svg>
-                            </span>
+                            <img src="https://cdn.kitanikah.in/sample/template/gallery/prewed-1.webp" alt="Awal Bertemu"/>
                         </div>
                         <div>
                             <h3>Awal Bertemu</h3>
                             <p>Kami bertemu di tahun 2019, sebuah pertemuan sederhana yang tak disangka jadi awal cerita panjang.</p>
                         </div>
                     </article>
-                    <article class="story-row" data-episode data-sal="slide-right" data-sal-duration="900">
+                    <article class="story-row" data-episode-title="Menjalin Hubungan" data-episode-img="https://cdn.kitanikah.in/sample/template/gallery/prewed-2.webp" data-episode-desc="Waktu membuat kami semakin dekat, hingga akhirnya yakin untuk melangkah bersama.">
                         <span class="story-num">02</span>
                         <div class="story-thumb">
-                            <img src="https://cdn.kitanikah.in/sample/template/gallery/prewed-2.webp"/>
-                            <span class="story-play" aria-hidden="true">
-                                <svg viewBox="0 0 24 24">
-                                    <path d="M5.25 5.653c0-1.427 1.529-2.33 2.779-1.643l11.54 6.347c1.295.712 1.295 2.573 0 3.286L8.03 20.99c-1.25.687-2.78-.216-2.78-1.643V5.653Z"/>
-                                </svg>
-                            </span>
+                            <img src="https://cdn.kitanikah.in/sample/template/gallery/prewed-2.webp" alt="Menjalin Hubungan"/>
                         </div>
                         <div>
                             <h3>Menjalin Hubungan</h3>
                             <p>Waktu membuat kami semakin dekat, hingga akhirnya yakin untuk melangkah bersama.</p>
                         </div>
                     </article>
-                    <article class="story-row" data-episode data-sal="slide-right" data-sal-duration="900">
+                    <article class="story-row" data-episode-title="Khitbah" data-episode-img="https://cdn.kitanikah.in/sample/template/gallery/prewed-3.webp" data-episode-desc="Pada 20 Juli 2024, kami mengikat janji dalam khitbah, langkah awal menuju pernikahan.">
                         <span class="story-num">03</span>
                         <div class="story-thumb">
-                            <img src="https://cdn.kitanikah.in/sample/template/gallery/prewed-3.webp"/>
-                            <span class="story-play" aria-hidden="true">
-                                <svg viewBox="0 0 24 24">
-                                    <path d="M5.25 5.653c0-1.427 1.529-2.33 2.779-1.643l11.54 6.347c1.295.712 1.295 2.573 0 3.286L8.03 20.99c-1.25.687-2.78-.216-2.78-1.643V5.653Z"/>
-                                </svg>
-                            </span>
+                            <img src="https://cdn.kitanikah.in/sample/template/gallery/prewed-3.webp" alt="Khitbah"/>
                         </div>
                         <div>
                             <h3>Khitbah</h3>
@@ -287,410 +895,487 @@
                 </div>
             </section>
 
-            <!-- 7. VIDEO TRAILER -->
-            <section id="our-moment" class="relative py-[22px] px-4">
-                <div class="relative w-full aspect-video overflow-hidden rounded-[10px] bg-black shadow-[0_12px_40px_-14px_rgba(0,0,0,0.6)]">
-                    <div id="our-moment-player" class="h-full w-full" data-youtube="https://www.youtube.com/watch?v=oYlHKXF_Juc"></div>
-                    <div class="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/90 via-black/45 to-transparent px-4 pb-4 pt-16">
-                        <span class="chip inline-flex px-[10px] py-[4px] rounded-full text-[11px] uppercase tracking-[0.12em]">Trailer</span>
-                        <h3 class="mt-2 text-[22px] font-extrabold leading-tight text-white">
-                            Clara <span class="text-[var(--accent)]">&amp;</span> Yoga 
-                        </h3>
-                        <div class="hero-meta">
-                            <span class="text-[11px] tracking-[0.08em] uppercase text-white/85">2026</span>
-                            <span class="text-[11px] tracking-[0.08em] uppercase text-white/85">Teaser</span>
-                            <span class="text-[11px] tracking-[0.08em] uppercase text-white/85">HD</span>
-                        </div>
-                    </div>
-                    <button id="our-moment-unmute" type="button" class="absolute bottom-4 right-4 z-20 hidden items-center gap-1.5 rounded-md bg-[var(--accent)] px-4 py-2 text-xs font-bold uppercase tracking-[0.06em] text-white shadow-lg transition hover:brightness-110" aria-label="Unmute">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M13.5 4.06c0-1.336-1.616-2.005-2.56-1.06l-4.5 4.5H4.508c-1.141 0-2.318.664-2.66 1.905A9.76 9.76 0 0 0 1.5 12c0 .898.121 1.768.35 2.595.341 1.24 1.518 1.905 2.659 1.905h1.93l4.5 4.5c.945.945 2.561.276 2.561-1.06V4.06Z"/>
-                            <path d="M18.584 5.106a.75.75 0 0 1 1.06 0c3.808 3.807 3.808 9.98 0 13.788a.75.75 0 0 1-1.06-1.06 8.25 8.25 0 0 0 0-11.668.75.75 0 0 1 0-1.06ZM15.932 7.757a.75.75 0 0 1 1.061 0 6 6 0 0 1 0 8.486.75.75 0 0 1-1.06-1.061 4.5 4.5 0 0 0 0-6.364.75.75 0 0 1 0-1.06Z"/>
-                        </svg>
-                        <span>Unmute</span>
-                    </button>
-                </div>
-            </section>
-
-            <!-- 8. DRESS CODE -->
-            <section id="dress-code" class="relative py-[22px] px-4">
-                <div class="section-head mb-[14px]" data-sal="fade" data-sal-duration="900">
-                    <span class="chip inline-flex px-[10px] py-[4px] rounded-full text-[11px] uppercase tracking-[0.12em]">Dress Code</span>
+            <!-- 7. DRESS CODE -->
+            <section id="dress-code">
+                <div class="section-head" style="margin-bottom:12px;">
+                    <span class="chip">Dress Code</span>
                     <h2>Warna Busana</h2>
                 </div>
-                <div class="flex flex-col gap-6">
-                    <p class="m-0 max-w-[300px] text-xs leading-5 text-[var(--muted)]" data-sal="fade" data-sal-duration="900">Kenakan busana bernuansa warna berikut agar serasi dengan tema pernikahan kami. </p>
-                    <div class="flex h-10 w-full overflow-hidden rounded-[10px]" data-sal="fade" data-sal-duration="900">
-                        <span class="flex-1" style="background: #9caf88"></span>
-                        <span class="flex-1" style="background: #8ba3b8"></span>
-                        <span class="flex-1" style="background: #e8d9b8"></span>
-                        <span class="flex-1" style="background: #1f3348"></span>
-                        <span class="flex-1" style="background: #d4a5a5"></span>
-                    </div>
+                <p style="margin:0 0 14px 0;font-size:13px;color:var(--muted);">Kenakan busana bernuansa warna berikut agar serasi dengan tema pernikahan kami.</p>
+                <div style="display:flex;height:38px;width:100%;overflow:hidden;border-radius:10px;border:1px solid var(--line);">
+                    <span style="flex:1;background:#9caf88;"></span>
+                    <span style="flex:1;background:#8ba3b8;"></span>
+                    <span style="flex:1;background:#e8d9b8;"></span>
+                    <span style="flex:1;background:#1f3348;"></span>
+                    <span style="flex:1;background:#d4a5a5;"></span>
                 </div>
             </section>
 
-            <!-- 9. GALLERY -->
-            <section id="galleries" class="relative py-[22px] px-4">
-                <div class="section-head mb-[14px]" data-sal="fade" data-sal-duration="900">
-                    <span class="chip inline-flex px-[10px] py-[4px] rounded-full text-[11px] uppercase tracking-[0.12em]">Top Picks</span>
+            <!-- 8. GALLERY -->
+            <section id="galleries">
+                <div class="section-head" style="margin-bottom:14px;">
+                    <span class="chip">Top Picks</span>
                     <h2>Photo Gallery</h2>
                 </div>
                 <div class="gallery-grid">
-                    <figure data-sal="fade" data-sal-duration="900">
-                        <img src="https://cdn.kitanikah.in/sample/template/gallery/prewed-1.webp" data-gallery-image/>
-                        <span class="gallery-play" aria-hidden="true">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M5.25 5.653c0-1.427 1.529-2.33 2.779-1.643l11.54 6.347c1.295.712 1.295 2.573 0 3.286L8.03 20.99c-1.25.687-2.78-.216-2.78-1.643V5.653Z"/>
-                            </svg>
-                            <small>Tonton Sekarang</small>
-                        </span>
-                    </figure>
-                    <figure data-sal="fade" data-sal-duration="1000">
-                        <img src="https://cdn.kitanikah.in/sample/template/gallery/prewed-2.webp" data-gallery-image/>
-                        <span class="gallery-play" aria-hidden="true">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M5.25 5.653c0-1.427 1.529-2.33 2.779-1.643l11.54 6.347c1.295.712 1.295 2.573 0 3.286L8.03 20.99c-1.25.687-2.78-.216-2.78-1.643V5.653Z"/>
-                            </svg>
-                            <small>Tonton Sekarang</small>
-                        </span>
-                    </figure>
-                    <figure data-sal="fade" data-sal-duration="1100">
-                        <img src="https://cdn.kitanikah.in/sample/template/gallery/prewed-4.webp" data-gallery-image/>
-                        <span class="gallery-play" aria-hidden="true">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M5.25 5.653c0-1.427 1.529-2.33 2.779-1.643l11.54 6.347c1.295.712 1.295 2.573 0 3.286L8.03 20.99c-1.25.687-2.78-.216-2.78-1.643V5.653Z"/>
-                            </svg>
-                            <small>Tonton Sekarang</small>
-                        </span>
-                    </figure>
-                    <figure data-sal="fade" data-sal-duration="1200">
-                        <img src="https://cdn.kitanikah.in/sample/template/gallery/prewed-3.webp" data-gallery-image/>
-                        <span class="gallery-play" aria-hidden="true">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M5.25 5.653c0-1.427 1.529-2.33 2.779-1.643l11.54 6.347c1.295.712 1.295 2.573 0 3.286L8.03 20.99c-1.25.687-2.78-.216-2.78-1.643V5.653Z"/>
-                            </svg>
-                            <small>Tonton Sekarang</small>
-                        </span>
-                    </figure>
+                    <figure><img src="https://cdn.kitanikah.in/sample/template/gallery/prewed-1.webp" alt="Gallery 1"/></figure>
+                    <figure><img src="https://cdn.kitanikah.in/sample/template/gallery/prewed-2.webp" alt="Gallery 2"/></figure>
+                    <figure><img src="https://cdn.kitanikah.in/sample/template/gallery/prewed-4.webp" alt="Gallery 3"/></figure>
+                    <figure><img src="https://cdn.kitanikah.in/sample/template/gallery/prewed-3.webp" alt="Gallery 4"/></figure>
                 </div>
             </section>
 
-            <!-- 10. GUEST BOOK -->
-            <section id="guest-book" class="relative py-[22px] px-4">
-                <div class="section-head mb-[14px]" data-sal="fade" data-sal-duration="900">
-                    <span class="chip inline-flex px-[10px] py-[4px] rounded-full text-[11px] uppercase tracking-[0.12em]">Reviews</span>
+            <!-- 9. GUEST BOOK (SUPABASE) -->
+            <section id="guest-book">
+                <div class="section-head" style="margin-bottom:14px;">
+                    <span class="chip">Reviews</span>
                     <h2>Guest Book</h2>
                 </div>
-                <form action="https://demo.kitanikah.in/guestbook" method="post" class="guest-form p-3" data-sal="slide-up" data-sal-duration="900">
-                    <input type="hidden" name="_token" value="NGHJfBRC2d4uAiY0iJGmyZ0xjjmrtdxJQFx7ZgZi" autocomplete="off">
-                    <div class="mb-3">
-                        <label for="message" class="block mb-[7px] text-[13px] font-bold">Pesan Untuk Mempelai</label>
-                        <textarea rows="4" name="message" id="message" placeholder="Tulis pesan dan doa terbaik" class="input"></textarea>
+
+                <form id="custom-cinema-rsvp" class="guest-form grid gap-3">
+                    <input type="text" id="rsvp-guest-name" class="input-dark" placeholder="Nama Kamu" autocomplete="name"/>
+                    <textarea id="rsvp-guest-msg" rows="4" maxlength="1000" class="textarea-dark" placeholder="Tulis pesan dan doa terbaik"></textarea>
+
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" id="pill-hadir" style="padding:10px;border-radius:8px;border:1px solid var(--line);font-weight:700;cursor:pointer;">✓ Hadir</button>
+                        <button type="button" id="pill-tidak" style="padding:10px;border-radius:8px;border:1px solid var(--line);font-weight:700;cursor:pointer;">✕ Tidak Hadir</button>
                     </div>
-                    <div class="mb-3">
-                        <label for="present" class="block mb-[7px] text-[13px] font-bold">Kehadiran</label>
-                        <div class="grid grid-cols-2 gap-2">
-                            <label class="relative">
-                                <input type="radio" name="attendance" value="1" class="sr-only" checked/>
-                                <span class="attendance-option">Hadir</span>
-                            </label>
-                            <label class="relative">
-                                <input type="radio" name="attendance" value="0" class="sr-only"/>
-                                <span class="attendance-option">Tidak</span>
-                            </label>
-                        </div>
-                    </div>
-                    <div class="mb-3">
-                        <label for="total" class="block mb-[7px] text-[13px] font-bold">Jumlah</label>
-                        <div class="total-wrap grid grid-cols-[1fr_auto]">
-                            <input type="number" inputmode="numeric" pattern="[0-9]*" name="total" id="total" min="1" max="2" value="1" class="input" required/>
-                            <span>Orang</span>
-                        </div>
-                    </div>
-                    <p class="hidden failed-alert alert-danger"></p>
-                    <p class="hidden success-alert alert-success"></p>
-                    <button type="submit" class="btn-submit">Kirim Ucapan</button>
+
+                    <div id="rsvp-feedback" class="hidden" style="padding:10px 12px;border-radius:8px;font-size:13px;font-weight:600;text-align:center;"></div>
+
+                    <button id="rsvp-submit-btn" type="submit" class="btn-submit">Kirim Ucapan</button>
                 </form>
-                <hr class="border-0 border-t border-dashed border-[var(--line)] my-3 mx-0"/>
-                <div data-sal="fade" data-sal-duration="1000">
-                    <ul class="comments list-none m-0 p-0 grid gap-2" data-url="https://demo.kitanikah.in/guestbook/demo">
-                        <li class="hidden" data-template>
-                            <span class="font-bold text-sm block text-[var(--muted)]"></span>
-                        </li>
-                    </ul>
-                    <div id="load-more-container" class="hidden mt-[10px] text-center">
-                        <button id="load-more-btn" class="border-0 bg-transparent text-[var(--accent-tint)] text-[13px] font-bold">Muat komentar lainnya</button>
-                    </div>
-                </div>
+
+                <ul id="custom-message-list" style="list-style:none;padding:0;margin:18px 0 0 0;max-height:480px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;"></ul>
             </section>
 
-            <!-- 11. WEDDING GIFT -->
-            <section id="wedding-gift" class="relative py-[22px] px-4">
-                <div class="section-head mb-[14px]" data-sal="fade" data-sal-duration="900">
-                    <span class="chip inline-flex px-[10px] py-[4px] rounded-full text-[11px] uppercase tracking-[0.12em]">Support</span>
+            <!-- 10. WEDDING GIFT -->
+            <section id="wedding-gift">
+                <div class="section-head" style="margin-bottom:10px;">
+                    <span class="chip">Support</span>
                     <h2>Wedding Gift</h2>
                 </div>
-                <p class="gift-copy m-0 mb-3 leading-relaxed" data-sal="fade" data-sal-duration="900">Terima kasih atas doa dan restu. Jika berkenan, kirim tanda kasih melalui opsi berikut. </p>
-                <div class="gift-actions grid grid-cols-2 gap-2 mb-3">
-                    <button id="open-gift-list" class="gift-toggle rounded-[10px] p-[10px] text-[13px] font-bold" data-sal="zoom-in" data-sal-duration="900">Transfer </button>
-                    <button id="open-gift-address" class="gift-toggle rounded-[10px] p-[10px] text-[13px] font-bold" data-sal="zoom-in" data-sal-duration="1000">Kirim Kado </button>
+                <p style="margin:0 0 12px 0;font-size:13px;line-height:1.5;color:var(--muted);">Terima kasih atas doa dan restu. Jika berkenan, kirim tanda kasih melalui opsi berikut.</p>
+
+                <div class="grid grid-cols-2 gap-2" style="margin-bottom:12px;">
+                    <button type="button" id="open-gift-list" class="gift-toggle">Transfer</button>
+                    <button type="button" id="open-gift-address" class="gift-toggle">Kirim Kado</button>
                 </div>
-                
-                <div id="gift-list" class="gift-panel flex flex-col gap-[10px]" style="display: none">
-                    <!-- Rekening BCA Clara -->
-                    <article data-sal="fade" data-sal-duration="900">
-                        <div class="relative overflow-hidden rounded-[14px] bg-[#f4f4f4] p-3 text-[#111] before:absolute before:left-[-10px] before:top-1/2 before:h-5 before:w-5 before:-translate-y-1/2 before:rounded-full before:bg-black before:content-[''] after:absolute after:right-[-10px] after:top-1/2 after:h-5 after:w-5 after:-translate-y-1/2 after:rounded-full after:bg-black after:content-['']">
-                            <div class="flex items-start justify-between gap-3 border-b border-dashed border-[#b5b5b5] pb-2.5">
-                                <div>
-                                    <span class="block text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--accent)]">Clara & Yoga </span>
-                                    <span class="block text-lg font-black uppercase tracking-tight">Wedding Gift</span>
-                                </div>
-                                <img src="https://cdn.kitanikah.in/sample/template/bank/bca.webp" alt="BCA" class="h-7 w-auto max-w-[38%] object-contain"/>
-                            </div>
-                            <div class="grid gap-1.5 border-b border-dashed border-[#b5b5b5] py-2.5 text-[12px]">
-                                <div class="flex items-center justify-between gap-4">
-                                    <span class="uppercase tracking-[0.12em] text-[#666]">Method</span>
-                                    <span class="text-sm font-bold">BCA</span>
-                                </div>
-                                <div class="flex items-center justify-between gap-4">
-                                    <span class="uppercase tracking-[0.12em] text-[#666]">Account</span>
-                                    <span class="font-mono text-base font-bold tracking-wider">1234567890</span>
-                                </div>
-                                <div class="flex items-center justify-between gap-4">
-                                    <span class="uppercase tracking-[0.12em] text-[#666]">Name</span>
-                                    <span class="text-right text-sm font-bold">Clara Ayuningtyas</span>
-                                </div>
-                            </div>
-                            <div class="flex items-center justify-between pt-2.5">
-                                <span class="text-[11px] uppercase tracking-[0.14em] text-[#666]">Status: Open Transfer</span>
-                                <button data-copy="1234567890" class="inline-flex w-auto shrink-0 cursor-pointer items-center gap-1 rounded-md border-0 bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-white">
-                                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                                        <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
-                                    </svg>
-                                    <span class="copy-label">Salin</span>
-                                </button>
-                            </div>
-                        </div>
-                    </article>
-                    
-                    <!-- Rekening Mandiri Yoga -->
-                    <article data-sal="fade" data-sal-duration="1000">
-                        <div class="relative overflow-hidden rounded-[14px] bg-[#f4f4f4] p-3 text-[#111] before:absolute before:left-[-10px] before:top-1/2 before:h-5 before:w-5 before:-translate-y-1/2 before:rounded-full before:bg-black before:content-[''] after:absolute after:right-[-10px] after:top-1/2 after:h-5 after:w-5 after:-translate-y-1/2 after:rounded-full after:bg-black after:content-['']">
-                            <div class="flex items-start justify-between gap-3 border-b border-dashed border-[#b5b5b5] pb-2.5">
-                                <div>
-                                    <span class="block text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--accent)]">Clara & Yoga </span>
-                                    <span class="block text-lg font-black uppercase tracking-tight">Wedding Gift</span>
-                                </div>
-                                <img src="https://cdn.kitanikah.in/sample/template/bank/mandiri.webp" alt="Mandiri" class="h-7 w-auto max-w-[38%] object-contain"/>
-                            </div>
-                            <div class="grid gap-1.5 border-b border-dashed border-[#b5b5b5] py-2.5 text-[12px]">
-                                <div class="flex items-center justify-between gap-4">
-                                    <span class="uppercase tracking-[0.12em] text-[#666]">Method</span>
-                                    <span class="text-sm font-bold">Mandiri</span>
-                                </div>
-                                <div class="flex items-center justify-between gap-4">
-                                    <span class="uppercase tracking-[0.12em] text-[#666]">Account</span>
-                                    <span class="font-mono text-base font-bold tracking-wider">1234567890</span>
-                                </div>
-                                <div class="flex items-center justify-between gap-4">
-                                    <span class="uppercase tracking-[0.12em] text-[#666]">Name</span>
-                                    <span class="text-right text-sm font-bold">Prayoga Aditya</span>
-                                </div>
-                            </div>
-                            <div class="flex items-center justify-between pt-2.5">
-                                <span class="text-[11px] uppercase tracking-[0.14em] text-[#666]">Status: Open Transfer</span>
-                                <button data-copy="1234567890" class="inline-flex w-auto shrink-0 cursor-pointer items-center gap-1 rounded-md border-0 bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-white">
-                                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                                        <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
-                                    </svg>
-                                    <span class="copy-label">Salin</span>
-                                </button>
-                            </div>
-                        </div>
-                    </article>
-                    
-                    <!-- QRIS -->
-                    <button type="button" data-qris-open class="flex w-full items-center gap-3 rounded-[14px] bg-[#f4f4f4] p-3 text-left text-[#111]" data-sal="fade" data-sal-duration="1100">
-                        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-[var(--accent)] text-white">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="3" y="3" width="7" height="7" rx="1"/>
-                                <rect x="14" y="3" width="7" height="7" rx="1"/>
-                                <rect x="3" y="14" width="7" height="7" rx="1"/>
-                                <line x1="14" y1="17" x2="14" y2="21"/>
-                                <line x1="17" y1="14" x2="21" y2="14"/>
-                                <line x1="21" y1="14" x2="21" y2="21"/>
-                                <line x1="14" y1="21" x2="17" y2="21"/>
-                            </svg>
-                        </span>
-                        <span class="flex-1">
-                            <span class="block text-sm font-black uppercase tracking-tight">QRIS</span>
-                            <span class="block text-[11px] uppercase tracking-[0.14em] text-[#666]">Scan untuk bayar</span>
-                        </span>
-                        <span class="shrink-0 rounded-md bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-white">Lihat QR</span>
-                    </button>
+
+                <div id="gift-list" style="display:none;">
+                    <div class="gift-card">
+                        <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--accent);">BCA</div>
+                        <div style="font-size:20px;font-weight:800;margin:4px 0;">1234567890</div>
+                        <div style="font-size:12px;color:#444;margin-bottom:10px;">a.n. Clara Ayuningtyas</div>
+                        <button type="button" data-copy="1234567890" class="map-btn" style="border:none;cursor:pointer;">Salin No. Rek</button>
+                    </div>
+                    <div class="gift-card">
+                        <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--accent);">Mandiri</div>
+                        <div style="font-size:20px;font-weight:800;margin:4px 0;">1234567890</div>
+                        <div style="font-size:12px;color:#444;margin-bottom:10px;">a.n. Prayoga Aditya</div>
+                        <button type="button" data-copy="1234567890" class="map-btn" style="border:none;cursor:pointer;">Salin No. Rek</button>
+                    </div>
+                    <button type="button" data-qris-open class="btn-submit">Lihat QRIS</button>
                 </div>
-                
-                <div id="gift-address" style="display: none">
-                    <article class="address-card" data-sal="fade" data-sal-duration="900">
-                        <h3 class="m-0 mb-[6px] text-base font-bold">Kirim Kado</h3>
-                        <p class="m-0 leading-relaxed">Jl. Casablanca Raya Kav. 88, Menteng Dalam, Tebet, Jakarta Selatan </p>
-                    </article>
+
+                <div id="gift-address" style="display:none;">
+                    <div class="address-card">
+                        <h3 style="margin:0 0 6px 0;font-size:15px;">Kirim Kado</h3>
+                        <p style="margin:0;font-size:13px;line-height:1.5;color:var(--muted);">Jl. Casablanca Raya Kav. 88, Menteng Dalam, Tebet, Jakarta Selatan</p>
+                    </div>
                 </div>
             </section>
 
-            <!-- 12. OUTRO -->
+            <!-- 11. OUTRO -->
             <section id="outro" class="outro-scene">
                 <div class="outro-overlay"></div>
-                <div class="outro-content" data-sal="fade" data-sal-duration="1000">
-                    <p class="outro-episode">Kami yang berbahagia</p>
-                    <h3>
-                        Clara <span class="text-[var(--accent)]">&amp;</span> Yoga 
-                    </h3>
-                    <span class="text-sm">Merupakan kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu. </span>
+                <div class="outro-content">
+                    <span class="chip">Kami yang berbahagia</span>
+                    <h3>Clara <span style="color:var(--accent);">&</span> Yoga</h3>
+                    <p style="margin:0 0 20px 0;font-size:13px;line-height:1.6;color:#e5e5e5;">Merupakan kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.</p>
+                    <footer style="font-size:12px;color:var(--muted);">2026 © Bersama.id</footer>
                 </div>
-                <div id="footer" class="absolute left-0 bottom-0 z-[2] w-full border-t border-[var(--line)] bg-[var(--surface)] px-[18px] py-[18px] text-center text-[13px] text-[var(--muted)]">2026 &copy; Bersama.id</div>
             </section>
         </div>
 
-        <!-- 13. SPLASH SCREEN -->
+        <!-- SPLASH SCREEN -->
         <section id="splash" class="splash-screen">
-            <div class="splash-overlay"></div>
-            <div class="splash-content">
-                <h2 class="splash-logo" data-sal="zoom-in" data-sal-duration="1000">Bersama.id</h2>
-                <span class="splash-loader" aria-hidden="true"></span>
-                <div class="splash-profiles" aria-label="Pilih profil">
+            <div>
+                <h2 class="splash-logo">Bersama.id</h2>
+                <div class="splash-profiles">
                     <p>Siapa yang menonton?</p>
                     <button id="open" class="splash-profile" type="button">
-                        <span class="splash-profile-icon" aria-hidden="true">
+                        <span class="splash-profile-icon">
                             <span class="splash-profile-face"></span>
                         </span>
-                        <span>Tamu Undangan</span>
+                        <span id="splash-guest-name">Tamu Undangan</span>
                     </button>
                 </div>
             </div>
         </section>
 
         <!-- BACKSOUND AUDIO -->
-        <audio id="backsound" preload="auto" loop hidden data-paused="true">
+        <audio id="backsound" preload="auto" loop hidden>
             <source src="https://cdn.kitanikah.in/audio/f9d0ff7f-4c7a-463c-ba4c-5d560c622d2a.mp3" type="audio/mp3"/>
         </audio>
 
         <!-- FLOAT BUTTONS -->
-        <button id="guest-pass-toggle" class="guest-pass-btn fixed bottom-[80px] right-4 z-[60] flex h-[45px] w-[45px] items-center justify-center rounded-full border border-[var(--line)] bg-[var(--card)] text-[var(--ink)] transition-all duration-300 hover:scale-105 md:bottom-[95px] md:right-4 md:h-[50px] md:w-[50px]" aria-label="Guest Pass" style="display: none">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 md:h-[22px] md:w-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M15 5v2"/>
-                <path d="M15 11v2"/>
-                <path d="M15 17v2"/>
+        <button type="button" id="guest-pass-toggle" class="float-btn hidden" aria-label="Guest Pass" title="E-Ticket">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M15 5v2M15 11v2M15 17v2"/>
                 <path d="M5 5h14a2 2 0 012 2v3a2 2 0 000 4v3a2 2 0 01-2 2H5a2 2 0 01-2-2v-3a2 2 0 000-4V7a2 2 0 012-2z"/>
             </svg>
         </button>
-        <button id="backsound-toggle" class="backsound-toggle paused fixed bottom-5 right-4 z-[60] flex h-[45px] w-[45px] items-center justify-center rounded-full border border-[var(--line)] bg-[var(--card)] text-[var(--ink)] transition-all duration-300 hover:scale-105 md:bottom-[30px] md:right-4 md:h-[50px] md:w-[50px]" aria-label="Play backsound" style="display: none">
-            <svg xmlns="http://www.w3.org/2000/svg" class="play-icon absolute h-[22px] w-[22px] fill-current transition-[opacity,transform] duration-[250ms]" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
-                <path d="M5.25 5.653c0-1.427 1.529-2.33 2.779-1.643l11.54 6.347c1.295.712 1.295 2.573 0 3.286L8.03 20.99c-1.25.687-2.78-.216-2.78-1.643V5.653Z"></path>
-            </svg>
-            <svg xmlns="http://www.w3.org/2000/svg" class="pause-icon absolute h-[22px] w-[22px] fill-current transition-[opacity,transform] duration-[250ms]" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
-                <path d="M6.75 5.25A.75.75 0 0 1 7.5 4.5h2.25a.75.75 0 0 1 .75.75v13.5a.75.75 0 0 1-.75.75H7.5a.75.75 0 0 1-.75-.75V5.25Zm6.75 0a.75.75 0 0 1 .75-.75h2.25a.75.75 0 0 1 .75.75v13.5a.75.75 0 0 1-.75.75h-2.25a.75.75 0 0 1-.75-.75V5.25Z"></path>
-            </svg>
+
+        <button type="button" id="backsound-toggle" class="float-btn hidden" aria-label="Toggle Backsound" title="Musik">
+            <span id="audio-label" style="font-size:13px;font-weight:800;">▶</span>
         </button>
     </main>
 
-    <!-- MODALS -->
-    <div id="guest-book-modal" class="hidden fixed inset-0 z-[55] lg:left-auto lg:w-[460px] bg-black/80 [backdrop-filter:blur(1px)]">
-        <div class="modal-wrap min-h-full flex items-center justify-center p-3">
-            <div class="flex max-h-[86vh] w-full max-w-[420px] flex-col rounded-[14px] border border-[var(--line)] bg-[var(--surface)]">
-                <div class="flex items-center justify-between border-b border-[var(--line)] p-[12px_14px]">
-                    <h3 class="m-0 text-[1.4rem]">Guest Book</h3>
-                    <button id="close-modal" class="border-0 bg-transparent text-[var(--muted)]" aria-label="Tutup modal">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                        </svg>
-                    </button>
-                </div>
-                <div class="flex-1 overflow-y-auto p-[12px_14px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                    <ul id="modal-comments" class="grid gap-2 list-none m-0 p-0"></ul>
-                    <div id="modal-loading" class="hidden text-center py-4">
-                        <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[var(--accent)]"></div>
-                        <p class="mt-2 text-sm text-[var(--muted)]">Memuat pesan...</p>
-                    </div>
-                    <div id="no-more-data" class="hidden text-center py-4">
-                        <p class="text-sm text-[var(--muted)]">Tidak ada pesan lagi</p>
-                    </div>
-                </div>
+    <!-- MODAL QRIS -->
+    <div id="qris-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <button type="button" id="close-qris-modal" class="modal-close-btn">✕ Tutup</button>
+            <h3 style="margin:0 0 12px 0;font-size:18px;">Scan QRIS</h3>
+            <img src="https://cdn.kitanikah.in/sample/template/bank/qr-code.webp" alt="QRIS" style="max-height:250px;width:auto;border-radius:10px;background:#fff;padding:6px;"/>
+        </div>
+    </div>
+
+    <!-- MODAL GUEST PASS -->
+    <div id="guest-pass-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <button type="button" id="close-guest-pass" class="modal-close-btn">✕ Tutup</button>
+            <span style="font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);">E-Ticket</span>
+            <h2 style="margin:4px 0;font-size:24px;color:var(--accent);">Clara & Yoga</h2>
+            <p style="margin:0 0 14px 0;font-size:13px;color:var(--muted);">Selasa, 01 September 2026</p>
+            <div style="background:#fff;padding:10px;border-radius:12px;display:inline-block;">
+                <img id="ticket-qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=ClaraYoga-TamuUndangan" alt="QR Code" style="width:180px;height:180px;display:block;"/>
+            </div>
+            <div style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);">
+                <span style="font-size:12px;color:var(--muted);">Nama Tamu</span>
+                <p id="ticket-guest-name" style="margin:4px 0 0 0;font-size:16px;font-weight:700;">Tamu Undangan</p>
             </div>
         </div>
     </div>
 
-    <div id="story-modal" class="story-modal hidden fixed inset-0 z-50 lg:left-auto lg:w-[460px] overflow-auto bg-black/80 p-4 [backdrop-filter:blur(1px)]">
-        <div class="story-modal-content">
-            <div class="story-modal-header">
-                <img id="story-modal-img" class="story-modal-img"/>
-                <span id="story-modal-episode" class="story-modal-episode"></span>
-                <button id="close-story-modal" type="button" class="story-modal-close" aria-label="Close">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="18" y1="6" x2="6" y2="18"/>
-                        <line x1="6" y1="6" x2="18" y2="18"/>
-                    </svg>
-                </button>
-            </div>
-            <div class="story-modal-body">
-                <h2 id="story-modal-title"></h2>
-                <p id="story-modal-desc"></p>
-            </div>
+    <!-- MODAL EPISODE STORY -->
+    <div id="story-modal" class="modal-overlay hidden">
+        <div class="modal-card" style="text-align:left;">
+            <button type="button" id="close-story-modal" class="modal-close-btn">✕ Tutup</button>
+            <img id="story-modal-img" src="" alt="" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;margin-bottom:12px;"/>
+            <h3 id="story-modal-title" style="margin:0 0 6px 0;font-size:20px;"></h3>
+            <p id="story-modal-desc" style="margin:0;font-size:14px;line-height:1.55;color:var(--muted);"></p>
         </div>
     </div>
 
-    <div id="qris-modal" class="hidden fixed inset-0 z-[60] lg:left-auto lg:w-[460px] bg-black/80 p-6 [backdrop-filter:blur(1px)]">
-        <div class="flex h-full items-center justify-center">
-            <div class="relative w-full max-w-[340px]" data-qris-box>
-                <button id="close-qris-modal" type="button" class="absolute -top-10 right-0 border-0 bg-transparent text-white" aria-label="Close QRIS">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="18" y1="6" x2="6" y2="18"/>
-                        <line x1="6" y1="6" x2="18" y2="18"/>
-                    </svg>
-                </button>
-                <div class="rounded-2xl bg-white p-4">
-                    <img id="qris-image" src="https://cdn.kitanikah.in/sample/template/bank/qr-code.webp" alt="QRIS" class="mx-auto block max-h-[70vh] w-auto max-w-full object-contain"/>
-                </div>
-                <a id="qris-download" href="https://cdn.kitanikah.in/sample/template/bank/qr-code.webp" download class="mt-3 flex w-full items-center justify-center gap-2 rounded-md bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-white">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
-                        <polyline points="7 10 12 15 17 10"/>
-                        <line x1="12" y1="15" x2="12" y2="3"/>
-                    </svg>
-                    Download QRIS 
-                </a>
-            </div>
-        </div>
-    </div>
+    <script>
+    (function () {
+        const SUPABASE_URL = "https://ppmudznnreyzyplanhrh.supabase.co";
+        const SUPABASE_ANON_KEY = "sb_publishable_pygI5xe3jFscS5c8TTvZFQ_pUwYSetT";
+        const INVITATION_SLUG = "cinema-clara-yoga";
 
-    <div id="guest-pass-modal" class="hidden fixed inset-0 z-[65] lg:left-auto lg:w-[460px] bg-black/80 p-6 [backdrop-filter:blur(1px)]">
-        <div class="flex h-full items-center justify-center">
-            <div class="relative w-full max-w-[340px]" data-guest-pass-box>
-                <button id="close-guest-pass" type="button" class="absolute -top-10 right-0 border-0 bg-transparent text-white" aria-label="Tutup modal">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="18" y1="6" x2="6" y2="18"/>
-                        <line x1="6" y1="6" x2="18" y2="18"/>
-                    </svg>
-                </button>
-                <div class="ticket-cutout rounded-2xl bg-[var(--surface)] p-6 text-center flex flex-col items-center gap-5">
-                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--muted)]">E-Ticket</span>
-                    <h2 class="text-2xl font-semibold text-[var(--accent)]">Clara &amp; Yoga</h2>
-                    <p class="-mt-3 text-sm text-[var(--muted)]">Selasa, 01 September 2026</p>
-                    <div class="rounded-xl bg-white p-3">
-                        <img src="https://demo.kitanikah.in/ticket/netflix" alt="QR Code" class="mx-auto block h-[200px] w-[200px] object-contain"/>
-                    </div>
-                    <div class="w-full border-t border-dashed border-[var(--line)]"></div>
-                    <div>
-                        <span class="text-xs text-[var(--muted)]">Nama Tamu</span>
-                        <p class="mt-1 text-base font-semibold text-[var(--ink)]">Tamu Undangan</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+        const API_ENDPOINT = SUPABASE_URL + "/rest/v1/rsvp_ucapan";
+        const HEADERS = {
+            "apikey": SUPABASE_ANON_KEY,
+            "Content-Type": "application/json"
+        };
 
+        // 1. Nama Tamu dari URL (?to=... atau ?kepada=...)
+        const params = new URLSearchParams(window.location.search);
+        const guestName = params.get("to") || params.get("kepada");
+        if (guestName) {
+            const splashGuest = document.getElementById("splash-guest-name");
+            const ticketGuest = document.getElementById("ticket-guest-name");
+            const inputGuest = document.getElementById("rsvp-guest-name");
+            const qrImg = document.getElementById("ticket-qr-img");
+
+            if (splashGuest) splashGuest.textContent = guestName;
+            if (ticketGuest) ticketGuest.textContent = guestName;
+            if (inputGuest) inputGuest.value = guestName;
+            if (qrImg) {
+                qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=" + encodeURIComponent("ClaraYoga-" + guestName);
+            }
+        }
+
+        // 2. Splash Screen, Audio, & Hero Buttons
+        const openBtn = document.getElementById("open");
+        const splashEl = document.getElementById("splash");
+        const passToggle = document.getElementById("guest-pass-toggle");
+        const audioToggle = document.getElementById("backsound-toggle");
+        const audioEl = document.getElementById("backsound");
+        const audioLabel = document.getElementById("audio-label");
+
+        function syncAudioBtn() {
+            if (!audioEl || !audioLabel) return;
+            audioLabel.textContent = audioEl.paused ? "▶" : "❚❚";
+        }
+
+        function enterInvitation() {
+            if (splashEl) {
+                splashEl.style.opacity = "0";
+                splashEl.style.visibility = "hidden";
+                setTimeout(function () { splashEl.classList.add("hidden"); }, 450);
+            }
+            if (passToggle) passToggle.classList.remove("hidden");
+            if (audioToggle) audioToggle.classList.remove("hidden");
+            if (audioEl) {
+                audioEl.play().then(syncAudioBtn).catch(syncAudioBtn);
+            }
+        }
+
+        if (openBtn) openBtn.addEventListener("click", enterInvitation);
+
+        const playNowBtn = document.getElementById("play-now");
+        if (playNowBtn) {
+            playNowBtn.addEventListener("click", function () {
+                const storySec = document.getElementById("our-story");
+                if (storySec) storySec.scrollIntoView({ behavior: "smooth" });
+            });
+        }
+
+        const moreInfoBtn = document.getElementById("more-info");
+        if (moreInfoBtn) {
+            moreInfoBtn.addEventListener("click", function () {
+                const dateSec = document.getElementById("save-date");
+                if (dateSec) dateSec.scrollIntoView({ behavior: "smooth" });
+            });
+        }
+
+        if (audioToggle && audioEl) {
+            audioToggle.addEventListener("click", function () {
+                if (audioEl.paused) {
+                    audioEl.play().then(syncAudioBtn).catch(syncAudioBtn);
+                } else {
+                    audioEl.pause();
+                    syncAudioBtn();
+                }
+            });
+        }
+
+        // 3. Countdown
+        const targetTime = new Date("2026-09-01T08:00:00+07:00").getTime();
+        function updateCountdown() {
+            const diff = Math.max(0, targetTime - Date.now());
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const m = Math.floor((diff / (1000 * 60)) % 60);
+            const s = Math.floor((diff / 1000) % 60);
+            const pad = function (n) { return String(n).padStart(2, "0"); };
+
+            const elD = document.getElementById("cd-days");
+            const elH = document.getElementById("cd-hours");
+            const elM = document.getElementById("cd-minutes");
+            const elS = document.getElementById("cd-seconds");
+            if (elD) elD.textContent = pad(d);
+            if (elH) elH.textContent = pad(h);
+            if (elM) elM.textContent = pad(m);
+            if (elS) elS.textContent = pad(s);
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // 4. Story Episode Modal
+        const storyModal = document.getElementById("story-modal");
+        const closeStoryModal = document.getElementById("close-story-modal");
+        document.querySelectorAll(".story-row").forEach(function (row) {
+            row.addEventListener("click", function () {
+                const img = document.getElementById("story-modal-img");
+                const title = document.getElementById("story-modal-title");
+                const desc = document.getElementById("story-modal-desc");
+                if (img) img.src = row.getAttribute("data-episode-img") || "";
+                if (title) title.textContent = row.getAttribute("data-episode-title") || "";
+                if (desc) desc.textContent = row.getAttribute("data-episode-desc") || "";
+                if (storyModal) storyModal.classList.remove("hidden");
+            });
+        });
+        if (closeStoryModal && storyModal) {
+            closeStoryModal.addEventListener("click", function () { storyModal.classList.add("hidden"); });
+        }
+
+        // 5. Gift & Modals
+        const giftListBtn = document.getElementById("open-gift-list");
+        const giftAddrBtn = document.getElementById("open-gift-address");
+        const giftListBox = document.getElementById("gift-list");
+        const giftAddrBox = document.getElementById("gift-address");
+
+        if (giftListBtn && giftListBox) {
+            giftListBtn.addEventListener("click", function () {
+                const show = giftListBox.style.display === "none";
+                giftListBox.style.display = show ? "block" : "none";
+                if (giftAddrBox && show) giftAddrBox.style.display = "none";
+            });
+        }
+
+        if (giftAddrBtn && giftAddrBox) {
+            giftAddrBtn.addEventListener("click", function () {
+                const show = giftAddrBox.style.display === "none";
+                giftAddrBox.style.display = show ? "block" : "none";
+                if (giftListBox && show) giftListBox.style.display = "none";
+            });
+        }
+
+        document.querySelectorAll("[data-copy]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                const val = btn.getAttribute("data-copy");
+                if (val && navigator.clipboard) {
+                    navigator.clipboard.writeText(val).catch(function () {});
+                }
+                const orig = btn.textContent;
+                btn.textContent = "Tersalin!";
+                setTimeout(function () { btn.textContent = orig; }, 1500);
+            });
+        });
+
+        const qrisModal = document.getElementById("qris-modal");
+        const closeQris = document.getElementById("close-qris-modal");
+        document.querySelectorAll("[data-qris-open]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                if (qrisModal) qrisModal.classList.remove("hidden");
+            });
+        });
+        if (closeQris && qrisModal) {
+            closeQris.addEventListener("click", function () { qrisModal.classList.add("hidden"); });
+        }
+
+        const passModal = document.getElementById("guest-pass-modal");
+        const closePass = document.getElementById("close-guest-pass");
+        if (passToggle && passModal) {
+            passToggle.addEventListener("click", function () { passModal.classList.remove("hidden"); });
+        }
+        if (closePass && passModal) {
+            closePass.addEventListener("click", function () { passModal.classList.add("hidden"); });
+        }
+
+        // 6. RSVP & Supabase Guest Book
+        let selectedPresence = "Hadir";
+        const pillHadir = document.getElementById("pill-hadir");
+        const pillTidak = document.getElementById("pill-tidak");
+
+        function updatePresenceUI(choice) {
+            selectedPresence = choice;
+            if (!pillHadir || !pillTidak) return;
+
+            if (choice === "Hadir") {
+                pillHadir.style.backgroundColor = "#1f8b4c";
+                pillHadir.style.color = "#ffffff";
+                pillHadir.style.borderColor = "#1f8b4c";
+
+                pillTidak.style.backgroundColor = "#0d0d0d";
+                pillTidak.style.color = "#b8b8b8";
+                pillTidak.style.borderColor = "rgba(255,255,255,0.14)";
+            } else {
+                pillTidak.style.backgroundColor = "#e50914";
+                pillTidak.style.color = "#ffffff";
+                pillTidak.style.borderColor = "#e50914";
+
+                pillHadir.style.backgroundColor = "#0d0d0d";
+                pillHadir.style.color = "#b8b8b8";
+                pillHadir.style.borderColor = "rgba(255,255,255,0.14)";
+            }
+        }
+
+        updatePresenceUI("Hadir");
+        if (pillHadir) pillHadir.addEventListener("click", function () { updatePresenceUI("Hadir"); });
+        if (pillTidak) pillTidak.addEventListener("click", function () { updatePresenceUI("Tidak Hadir"); });
+
+        function escapeHTML(str) {
+            const div = document.createElement("div");
+            div.textContent = String(str || "");
+            return div.innerHTML;
+        }
+
+        function showFeedback(msg, isErr) {
+            const fb = document.getElementById("rsvp-feedback");
+            if (!fb) return;
+            fb.classList.remove("hidden");
+            fb.style.backgroundColor = isErr ? "rgba(229,9,20,0.2)" : "rgba(31,139,76,0.22)";
+            fb.style.color = isErr ? "#ff6b72" : "#6ee79c";
+            fb.textContent = msg;
+        }
+
+        async function loadWishes() {
+            try {
+                const url = API_ENDPOINT + "?slug=eq." + encodeURIComponent(INVITATION_SLUG) + "&select=*&order=created_at.desc";
+                const res = await fetch(url, { headers: HEADERS });
+                if (!res.ok) return;
+                const data = await res.json();
+
+                const listEl = document.getElementById("custom-message-list");
+                if (!listEl) return;
+
+                listEl.innerHTML = data.map(function (item) {
+                    const isHadir = item.presence === "Hadir";
+                    const badgeBg = isHadir ? "#1f8b4c" : "#e50914";
+                    const tgl = item.created_at ? new Date(item.created_at).toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" }) : "";
+                    return (
+                        '<li class="cast-card">' +
+                            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+                                '<strong style="font-size:15px;color:#ffffff;">' + escapeHTML(item.name) + '</strong>' +
+                                '<span style="background:' + badgeBg + ';color:#fff;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;">' +
+                                    (isHadir ? "✓ Hadir" : "✕ Tidak Hadir") +
+                                '</span>' +
+                            '</div>' +
+                            '<div style="font-size:11px;color:var(--muted);margin:3px 0 8px 0;">' + escapeHTML(tgl) + '</div>' +
+                            '<p style="margin:0;font-size:13px;line-height:1.5;color:#e4e4e4;">' + escapeHTML(item.message) + '</p>' +
+                        '</li>'
+                    );
+                }).join("");
+            } catch (e) {
+                console.error("Gagal memuat ucapan:", e);
+            }
+        }
+
+        const rsvpForm = document.getElementById("custom-cinema-rsvp");
+        if (rsvpForm) {
+            rsvpForm.addEventListener("submit", async function (e) {
+                e.preventDefault();
+                const nameInput = document.getElementById("rsvp-guest-name");
+                const msgInput = document.getElementById("rsvp-guest-msg");
+                const submitBtn = document.getElementById("rsvp-submit-btn");
+
+                const name = nameInput ? nameInput.value.trim() : "";
+                const message = msgInput ? msgInput.value.trim() : "";
+
+                if (!name || !message) {
+                    showFeedback("Mohon isi Nama dan Ucapan terlebih dahulu.", true);
+                    return;
+                }
+
+                submitBtn.disabled = true;
+                submitBtn.textContent = "Mengirim...";
+
+                try {
+                    const res = await fetch(API_ENDPOINT, {
+                        method: "POST",
+                        headers: HEADERS,
+                        body: JSON.stringify({
+                            slug: INVITATION_SLUG,
+                            name: name,
+                            message: message,
+                            presence: selectedPresence
+                        })
+                    });
+
+                    if (!res.ok) {
+                        const errText = await res.text();
+                        throw new Error(res.status + " - " + errText);
+                    }
+
+                    if (msgInput) msgInput.value = "";
+                    if (!guestName && nameInput) nameInput.value = "";
+                    showFeedback("Ucapan & konfirmasi kamu berhasil dikirim!", false);
+                    await loadWishes();
+                } catch (err) {
+                    showFeedback("Gagal kirim: " + err.message, true);
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = "Kirim Ucapan";
+                }
+            });
+        }
+
+        loadWishes();
+    })();
+    </script>
 </body>
 </html>
