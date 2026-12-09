@@ -2,7 +2,7 @@
 @keyframes smoothRevealBg {
   0% {
     opacity: 0;
-    transform: scale(1.15);
+    transform: scale(1.12);
   }
   100% {
     opacity: 1;
@@ -13,7 +13,7 @@
 @keyframes smoothRevealText {
   0% {
     opacity: 0;
-    transform: translateY(25px);
+    transform: translateY(20px);
   }
   100% {
     opacity: 1;
@@ -27,40 +27,61 @@ body.elementor-page-8473 .elementor-8473 > .e-con:nth-of-type(2) > .e-con-inner 
   position: relative !important;
   overflow: hidden !important;
   background-image: none !important;
+  background-color: #f8f3ec !important;
 }
 
-/* Layer Foto (Posisi Awal: Sembunyi & Zoom 1.15 sebelum cover dibuka) */
+/* Layer Foto Utama */
 body.elementor-page-8473 .elementor-8473 > .e-con:nth-of-type(2) > .e-con:first-child::before,
 body.elementor-page-8473 .elementor-8473 > .e-con:nth-of-type(2) > .e-con-inner > .e-con:first-child::before {
   content: "" !important;
   position: absolute !important;
   inset: 0 !important;
-  background-image: url('refli-anna/Lotus\ latte.jpg') !important;
+  background-image: url('refli-anna/DSC05807.jpg') !important;
   background-size: cover !important;
-  background-position: center top !important;
+  background-position: center 22% !important;
   background-repeat: no-repeat !important;
   z-index: 0 !important;
   opacity: 0;
-  transform: scale(1.15);
+  transform: scale(1.12);
   will-change: transform, opacity !important;
+}
+
+/* Layer Vignette & Fade Halus ke Warna Krem (#f8f3ec) di Bawah Foto */
+body.elementor-page-8473 .elementor-8473 > .e-con:nth-of-type(2) > .e-con:first-child::after,
+body.elementor-page-8473 .elementor-8473 > .e-con:nth-of-type(2) > .e-con-inner > .e-con:first-child::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(36, 24, 18, 0.14) 0%,
+      rgba(248, 243, 236, 0) 42%,
+      rgba(248, 243, 236, 0.55) 78%,
+      #f8f3ec 100%
+    ) !important;
 }
 
 /* Jalankan Animasi Foto SAAT tombol Buka Undangan diklik */
 body.undangan-dibuka.elementor-page-8473 .elementor-8473 > .e-con:nth-of-type(2) > .e-con:first-child::before,
 body.undangan-dibuka.elementor-page-8473 .elementor-8473 > .e-con:nth-of-type(2) > .e-con-inner > .e-con:first-child::before {
-  animation: smoothRevealBg 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+  animation: smoothRevealBg 1.7s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
 }
 
-/* Pastikan isi di dalam box atas berada di atas layer foto */
+/* Pastikan isi di dalam box atas berada di atas layer foto & gradasi */
 body.elementor-page-8473 .elementor-8473 > .e-con:nth-of-type(2) > .e-con:first-child > *,
 body.elementor-page-8473 .elementor-8473 > .e-con:nth-of-type(2) > .e-con-inner > .e-con:first-child > * {
   position: relative !important;
-  z-index: 1 !important;
+  z-index: 2 !important;
 }
 
 /* 3. Area Teks Bawah ("Refli & Anna") */
 body.elementor-page-8473 .elementor-8473 > .e-con:nth-of-type(2) > .e-con:nth-child(2),
 body.elementor-page-8473 .elementor-8473 > .e-con:nth-of-type(2) > .e-con-inner > .e-con:nth-child(2) {
+  position: relative !important;
+  margin-top: -1px !important;
   background-image: none !important;
   background-color: #f8f3ec !important;
 }
@@ -69,12 +90,54 @@ body.elementor-page-8473 .elementor-8473 > .e-con:nth-of-type(2) > .e-con-inner 
 body.elementor-page-8473 .elementor-8473 > .e-con:nth-of-type(2) > .e-con:nth-child(2) .elementor-widget,
 body.elementor-page-8473 .elementor-8473 > .e-con:nth-of-type(2) > .e-con-inner > .e-con:nth-child(2) .elementor-widget {
   opacity: 0;
-  transform: translateY(25px);
+  transform: translateY(20px);
   will-change: transform, opacity !important;
 }
 
 /* Jalankan Animasi Teks SAAT tombol Buka Undangan diklik */
 body.undangan-dibuka.elementor-page-8473 .elementor-8473 > .e-con:nth-of-type(2) > .e-con:nth-child(2) .elementor-widget,
 body.undangan-dibuka.elementor-page-8473 .elementor-8473 > .e-con:nth-of-type(2) > .e-con-inner > .e-con:nth-child(2) .elementor-widget {
-  animation: smoothRevealText 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+  animation: smoothRevealText 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+}
+
+/* Stagger halus berurutan untuk widget teks di bawah */
+body.undangan-dibuka.elementor-page-8473 .elementor-8473 > .e-con:nth-of-type(2) > .e-con:nth-child(2) .elementor-widget:nth-child(2),
+body.undangan-dibuka.elementor-page-8473 .elementor-8473 > .e-con:nth-of-type(2) > .e-con-inner > .e-con:nth-child(2) .elementor-widget:nth-child(2) {
+  animation-delay: 0.14s !important;
+}
+
+body.undangan-dibuka.elementor-page-8473 .elementor-8473 > .e-con:nth-of-type(2) > .e-con:nth-child(2) .elementor-widget:nth-child(3),
+body.undangan-dibuka.elementor-page-8473 .elementor-8473 > .e-con:nth-of-type(2) > .e-con-inner > .e-con:nth-child(2) .elementor-widget:nth-child(3) {
+  animation-delay: 0.28s !important;
+}
+#refli-anna-gallery-grid.ra-gallery-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  width: 100% !important;
+  padding: 8px !important;
+  background-color: #4c373b !important;
+  border-radius: 4px !important;
+}
+
+#refli-anna-gallery-grid .ra-gallery-item {
+  display: block !important;
+  position: relative !important;
+  width: 100% !important;
+  aspect-ratio: 2 / 3 !important;
+  overflow: hidden !important;
+  background-color: #3b2a2e !important;
+}
+
+#refli-anna-gallery-grid .ra-gallery-item img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 15% !important;
+  display: block !important;
+  transition: transform 0.35s ease !important;
+}
+
+#refli-anna-gallery-grid .ra-gallery-item:hover img {
+  transform: scale(1.03) !important;
 }
