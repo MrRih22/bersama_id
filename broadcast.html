@@ -4,19 +4,15 @@
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>Broadcast Undangan WA | Bersama.id</title>
-    <!-- Favicon / Icon Tab Browser -->
     <link rel="icon" type="image/png" href="https://i.ibb.co.com/5WjfCxsL/Chat-GPT-Image-26-Agu-2026-10-49-42.png">
-    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-    <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Tailwind CSS (CDN) -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: { 
+                    fontFamily: {
                         sans: ['Lato', 'sans-serif'],
                         serif: ['Playfair Display', 'serif']
                     },
@@ -44,16 +40,11 @@
             }
         }
     </script>
-    <!-- Supabase JS v2 -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <style>
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    </style>
 </head>
 <body class="bg-cream text-slate-700 font-sans selection:bg-sage-200 scroll-smooth">
 
-    <!-- 1. Navbar Elegan (Selaras dengan index.html) -->
+    <!-- 1. Navbar -->
     <nav class="bg-cream/90 backdrop-blur-md sticky top-0 z-50 border-b border-sage-100">
         <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
             <a href="index.html" class="text-2xl font-bold font-serif text-sage-900 flex items-center gap-3 tracking-wide">
@@ -73,7 +64,7 @@
         </div>
     </nav>
 
-    <!-- 2. Header Broadcast -->
+    <!-- 2. Header -->
     <section class="bg-sage-50 border-b border-sage-100 py-14">
         <div class="max-w-7xl mx-auto px-6 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
             <div class="space-y-4 max-w-2xl">
@@ -88,7 +79,6 @@
                 </p>
             </div>
 
-            <!-- Pilihan Tema / Undangan -->
             <div class="bg-white p-5 rounded-2xl border border-sage-200 shadow-sm w-full lg:w-96">
                 <label for="select-tema" class="block text-xs font-bold uppercase tracking-wider text-sage-800 mb-2">
                     <i class="fa-solid fa-palette text-earth-500 mr-1.5"></i> Tema Undangan Aktif
@@ -111,11 +101,11 @@
         </div>
     </section>
 
-    <!-- 3. Konten Utama: Form Custom Link & WA + Daftar Tamu -->
+    <!-- 3. Konten Utama -->
     <section class="max-w-7xl mx-auto px-6 py-14">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
 
-            <!-- KOLOM KIRI: Custom Link, Nama Tamu & Opsi Share WA -->
+            <!-- Kiri: Form -->
             <div class="lg:col-span-5 space-y-6">
                 <div class="bg-white rounded-2xl p-6 md:p-8 border border-sage-200 shadow-sm space-y-5">
                     <div class="flex items-center justify-between border-b border-sage-100 pb-4">
@@ -128,7 +118,6 @@
                         </span>
                     </div>
 
-                    <!-- Custom Base Link / URL -->
                     <div>
                         <label for="custom-base-link" class="block text-xs font-bold uppercase tracking-wider text-sage-800 mb-2">
                             Custom Link Dasar (Domain / Halaman Tema)
@@ -137,11 +126,10 @@
                             placeholder="https://bersamaazzima.my.id/refli-anna.html"
                             class="w-full px-4 py-2.5 rounded-xl border border-sage-200 focus:outline-none focus:border-earth-500 text-sm bg-cream">
                         <p class="text-[11px] text-slate-400 mt-1">
-                            Bisa pakai URL lengkap (<code>https://...</code>) atau path relatif (<code>refli-anna.html</code>). Parameter <code>?to=</code> akan ditambahkan otomatis.
+                            Bisa pakai URL lengkap (<code>https://...</code>) atau path relatif (<code>refli-anna.html</code>). Parameter <code>?to=</code> ditambahkan otomatis.
                         </p>
                     </div>
 
-                    <!-- Nama Tamu -->
                     <div>
                         <label for="guest-name" class="block text-xs font-bold uppercase tracking-wider text-sage-800 mb-2">
                             Nama Tamu <span class="text-red-500">*</span>
@@ -151,7 +139,6 @@
                             class="w-full px-4 py-2.5 rounded-xl border border-sage-200 focus:outline-none focus:border-earth-500 text-sm bg-cream">
                     </div>
 
-                    <!-- Nomor WA Tujuan (Opsional) -->
                     <div>
                         <label for="guest-phone" class="block text-xs font-bold uppercase tracking-wider text-sage-800 mb-2">
                             No. WhatsApp Tamu (Opsional)
@@ -164,7 +151,6 @@
                         </p>
                     </div>
 
-                    <!-- Hasil Link (Link + Nama Tamu) -->
                     <div class="bg-sage-50 border border-sage-200 rounded-xl p-4 space-y-2">
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-bold uppercase tracking-wider text-sage-800">Hasil Link Tamu</span>
@@ -172,12 +158,9 @@
                                 <i class="fa-regular fa-copy"></i> Salin Link
                             </button>
                         </div>
-                        <div id="result-link-preview" class="text-xs font-mono bg-white border border-sage-200 rounded-lg px-3 py-2.5 text-sage-900 break-all select-all">
-                            -
-                        </div>
+                        <div id="result-link-preview" class="text-xs font-mono bg-white border border-sage-200 rounded-lg px-3 py-2.5 text-sage-900 break-all select-all">-</div>
                     </div>
 
-                    <!-- Opsi Share WA & Template Pesan -->
                     <div class="space-y-3 pt-1">
                         <div class="flex items-center justify-between">
                             <label for="wa-template" class="text-xs font-bold uppercase tracking-wider text-sage-800">
@@ -195,7 +178,6 @@
                         </p>
                     </div>
 
-                    <!-- Tombol Simpan & Kirim WA -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                         <button type="button" id="btn-save-guest" class="w-full bg-sage-600 hover:bg-sage-800 text-white font-bold py-3 px-4 rounded-xl text-sm transition shadow-sm flex items-center justify-center gap-2">
                             <i class="fa-solid fa-floppy-disk"></i> Simpan ke Daftar
@@ -207,7 +189,7 @@
                 </div>
             </div>
 
-            <!-- KOLOM KANAN: Daftar Tamu yang Sudah Diinput -->
+            <!-- Kanan: Daftar Tamu -->
             <div class="lg:col-span-7">
                 <div class="bg-white rounded-2xl p-6 md:p-8 border border-sage-200 shadow-sm space-y-6">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-sage-100 pb-5">
@@ -226,20 +208,39 @@
                         </div>
                     </div>
 
-                    <!-- Tabel / List Tamu -->
-                    <div id="guest-list-container" class="space-y-3">
-                        <div class="text-center py-12 text-slate-400 text-sm">
-                            <i class="fa-solid fa-spinner fa-spin text-earth-500 text-xl mb-2"></i>
-                            <p>Memuat daftar tamu...</p>
-                        </div>
-                    </div>
+                    <div id="guest-list-container" class="space-y-3"></div>
                 </div>
             </div>
 
         </div>
     </section>
 
-    <!-- 4. Footer (Selaras dengan index.html) -->
+    <!-- Template Item Tamu -->
+    <template id="guest-item-template">
+        <div class="guest-row border border-sage-200 rounded-xl p-4 bg-cream/60 hover:border-earth-500 transition flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1 min-w-0 flex-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <h3 class="guest-name-text font-bold text-sage-900 text-base truncate"></h3>
+                    <span class="guest-status-badge text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full"></span>
+                </div>
+                <p class="guest-phone-text text-xs text-slate-500 hidden"></p>
+                <p class="guest-url-text text-xs font-mono text-sage-600 truncate"></p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <button type="button" class="btn-row-copy px-3 py-2 rounded-lg border border-sage-200 bg-white hover:bg-sage-50 text-sage-800 text-xs font-bold transition" title="Salin Link">
+                    <i class="fa-regular fa-copy"></i>
+                </button>
+                <a class="btn-row-wa px-3.5 py-2 rounded-lg bg-[#25D366] hover:bg-[#1ebd5a] text-white text-xs font-bold transition flex items-center gap-1.5" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-whatsapp"></i> Kirim WA
+                </a>
+                <button type="button" class="btn-row-delete px-3 py-2 rounded-lg border border-red-100 bg-white hover:bg-red-50 text-red-500 text-xs font-bold transition" title="Hapus Tamu">
+                    <i class="fa-regular fa-trash-can"></i>
+                </button>
+            </div>
+        </div>
+    </template>
+
+    <!-- 4. Footer -->
     <footer class="bg-[#1a211c] text-sage-300 pt-16 pb-8 border-t-4 border-earth-500 mt-12">
         <div class="max-w-7xl mx-auto px-6 pb-10 border-b border-sage-800/80 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
             <div>
@@ -260,31 +261,27 @@
         </div>
     </footer>
 
-    <!-- Toast Notifikasi -->
+    <!-- Toast -->
     <div id="toast" class="fixed bottom-6 right-6 z-50 hidden bg-sage-900 text-cream text-sm font-medium px-5 py-3.5 rounded-xl shadow-2xl border border-sage-700 flex items-center gap-2.5">
         <i class="fa-solid fa-circle-check text-earth-500"></i>
         <span id="toast-msg">Berhasil!</span>
     </div>
 
     <script>
-        // ==========================================
-        // KONFIGURASI SUPABASE (Ganti dengan milikmu)
-        // ==========================================
+    (function () {
         const SUPABASE_URL = "https://ppmudznnreyzyplanhrh.supabase.co";
         const SUPABASE_ANON_KEY = "sb_publishable_pygI5xe3jFscS5c8TTvZFQ_pUwYSetT";
         const TABLE_NAME = "guest_broadcasts";
 
-        const isSupabaseConfigured =
-            SUPABASE_URL &&
-            SUPABASE_ANON_KEY &&
-            !SUPABASE_URL.includes("https://ppmudznnreyzyplanhrh.supabase.co") &&
-            !SUPABASE_ANON_KEY.includes("sb_publishable_pygI5xe3jFscS5c8TTvZFQ_pUwYSetT");
+        let supabaseClient = null;
+        if (window.supabase && typeof window.supabase.createClient === "function") {
+            try {
+                supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+            } catch (e) {
+                console.error("Supabase init error:", e);
+            }
+        }
 
-        const supabaseClient = isSupabaseConfigured
-            ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
-            : null;
-
-        // Elemen DOM
         const selectTema = document.getElementById("select-tema");
         const activeThemeLabel = document.getElementById("active-theme-label");
         const listThemeName = document.getElementById("list-theme-name");
@@ -299,390 +296,408 @@
         const btnCopyLink = document.getElementById("btn-copy-link");
         const searchGuestInput = document.getElementById("search-guest");
         const guestListContainer = document.getElementById("guest-list-container");
+        const guestItemTemplate = document.getElementById("guest-item-template");
         const countBadge = document.getElementById("count-badge");
         const dbStatusText = document.getElementById("db-status-text");
 
         const PRESETS = {
-            formal:
-`Assalamu'alaikum Warahmatullahi Wabarakatuh
-Kepada Yth. {nama}
-di Tempat
-
-Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami.
-
-Silakan buka undangan digital melalui link berikut:
-{link}
-
-Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila berkenan hadir dan memberikan doa restu. Terima kasih.`,
-            santuy:
-`Halo {nama}! ✨
-
-Kami mengundangmu untuk hadir dan berbagi kebahagiaan di hari pernikahan kami.
-
-Cek detail undangannya di sini ya:
-{link}
-
-Ditunggu kehadirannya & doa terbaiknya! 🙏`,
-            singkat:
-`Kepada Yth. {nama},
-Berikut link undangan digital kami:
-{link}
-Terima kasih.`
+            formal: [
+                "Assalamu'alaikum Warahmatullahi Wabarakatuh",
+                "Kepada Yth. {nama}",
+                "di Tempat",
+                "",
+                "Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami.",
+                "",
+                "Silakan buka undangan digital melalui link berikut:",
+                "{link}",
+                "",
+                "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila berkenan hadir dan memberikan doa restu. Terima kasih."
+            ].join("\n"),
+            santuy: [
+                "Halo {nama}!",
+                "",
+                "Kami mengundangmu untuk hadir dan berbagi kebahagiaan di hari pernikahan kami.",
+                "",
+                "Cek detail undangannya di sini ya:",
+                "{link}",
+                "",
+                "Ditunggu kehadirannya & doa terbaiknya!"
+            ].join("\n"),
+            singkat: [
+                "Kepada Yth. {nama},",
+                "Berikut link undangan digital kami:",
+                "{link}",
+                "Terima kasih."
+            ].join("\n")
         };
 
         let guestsCache = [];
+        let useLocalFallback = false;
 
-        function showToast(message) {
+        function showToast(msg) {
             const toast = document.getElementById("toast");
             const toastMsg = document.getElementById("toast-msg");
-            toastMsg.textContent = message;
+            if (!toast || !toastMsg) return;
+            toastMsg.textContent = msg;
             toast.classList.remove("hidden");
             clearTimeout(window.__toastTimer);
-            window.__toastTimer = setTimeout(() => {
+            window.__toastTimer = setTimeout(function () {
                 toast.classList.add("hidden");
             }, 2800);
         }
 
-        function setDbBadge() {
-            if (isSupabaseConfigured) {
-                dbStatusText.textContent = "Supabase Terhubung";
-            } else {
-                dbStatusText.textContent = "Mode Lokal (Set Key Supabase)";
-            }
+        function setDbStatus(text) {
+            if (dbStatusText) dbStatusText.textContent = text;
         }
 
-        function getCurrentThemeSlug() {
-            return selectTema.value || "refli-anna";
+        function getThemeSlug() {
+            return (selectTema && selectTema.value) ? selectTema.value : "refli-anna";
         }
 
-        function getDefaultBaseUrlForTheme() {
+        function getDefaultBaseUrl() {
+            const origin = (window.location.origin && window.location.origin !== "null")
+                ? window.location.origin
+                : "https://bersamaazzima.my.id";
+            if (!selectTema) return origin + "/refli-anna.html";
             const opt = selectTema.options[selectTema.selectedIndex];
             const path = opt ? (opt.dataset.path || "") : "";
-            if (!path) return window.location.origin + "/refli-anna.html";
+            if (!path) return origin + "/refli-anna.html";
             if (/^https?:\/\//i.test(path)) return path;
-            const cleanPath = path.replace(/^\/+/, "");
-            return window.location.origin + "/" + cleanPath;
+            return origin + "/" + path.replace(/^\/+/, "");
         }
 
-        function buildGuestUrl(baseUrlRaw, nameRaw) {
-            const trimmedBase = (baseUrlRaw || "").trim() || getDefaultBaseUrlForTheme();
-            const trimmedName = (nameRaw || "").trim();
-
+        function buildGuestUrl(baseRaw, nameRaw) {
+            const base = (baseRaw || "").trim() || getDefaultBaseUrl();
+            const name = (nameRaw || "").trim();
             try {
-                const urlObj = new URL(trimmedBase, window.location.origin);
-                if (trimmedName) {
-                    urlObj.searchParams.set("to", trimmedName);
+                const u = new URL(base, "https://bersamaazzima.my.id");
+                if (name) {
+                    u.searchParams.set("to", name);
                 } else {
-                    urlObj.searchParams.delete("to");
+                    u.searchParams.delete("to");
                 }
-                return urlObj.toString();
-            } catch {
-                const sep = trimmedBase.includes("?") ? "&" : "?";
-                return trimmedName
-                    ? `${trimmedBase}${sep}to=${encodeURIComponent(trimmedName)}`
-                    : trimmedBase;
+                return u.toString();
+            } catch (e) {
+                const sep = base.indexOf("?") !== -1 ? "&" : "?";
+                return name ? base + sep + "to=" + encodeURIComponent(name) : base;
             }
         }
 
-        function buildWaMessage(templateStr, nameRaw, linkStr) {
-            const displayName = (nameRaw || "").trim() || "Tamu Undangan";
-            return (templateStr || "")
-                .replace(/\{nama\}/gi, displayName)
+        function buildWaMessage(tpl, nameRaw, linkStr) {
+            const nama = (nameRaw || "").trim() || "Tamu Undangan";
+            return String(tpl || "")
+                .replace(/\{nama\}/gi, nama)
                 .replace(/\{link\}/gi, linkStr);
         }
 
         function normalizePhone(phoneRaw) {
-            let digits = (phoneRaw || "").replace(/\D/g, "");
+            let digits = String(phoneRaw || "").replace(/\D/g, "");
             if (!digits) return "";
-            if (digits.startsWith("0")) {
-                digits = "62" + digits.slice(1);
-            }
+            if (digits.indexOf("0") === 0) digits = "62" + digits.slice(1);
             return digits;
         }
 
-        function buildWaShareUrl(phoneRaw, messageText) {
+        function buildWaUrl(phoneRaw, msgText) {
             const phone = normalizePhone(phoneRaw);
-            const encodedText = encodeURIComponent(messageText);
-            if (phone) {
-                return `https://wa.me/${phone}?text=${encodedText}`;
-            }
-            return `https://wa.me/?text=${encodedText}`;
+            const encoded = encodeURIComponent(msgText);
+            return phone ? "https://wa.me/" + phone + "?text=" + encoded : "https://wa.me/?text=" + encoded;
         }
 
-        function updateLinkPreview() {
-            const link = buildGuestUrl(customBaseLink.value, guestNameInput.value);
-            resultLinkPreview.textContent = link;
+        function updatePreview() {
+            const link = buildGuestUrl(
+                customBaseLink ? customBaseLink.value : "",
+                guestNameInput ? guestNameInput.value : ""
+            );
+            if (resultLinkPreview) resultLinkPreview.textContent = link;
             return link;
         }
 
-        // LocalStorage fallback helper
-        function localStorageKey(themeSlug) {
-            return `bersama_id_guests_${themeSlug}`;
+        function lsKey(slug) {
+            return "bersama_id_guests_" + slug;
         }
 
-        function readLocalGuests(themeSlug) {
+        function readLocal(slug) {
             try {
-                return JSON.parse(localStorage.getItem(localStorageKey(themeSlug)) || "[]");
-            } catch {
+                return JSON.parse(localStorage.getItem(lsKey(slug)) || "[]");
+            } catch (e) {
                 return [];
             }
         }
 
-        function writeLocalGuests(themeSlug, list) {
-            localStorage.setItem(localStorageKey(themeSlug), JSON.stringify(list));
-        }
-
-        async function fetchGuests() {
-            const themeSlug = getCurrentThemeSlug();
-            activeThemeLabel.textContent = themeSlug;
-            listThemeName.textContent = themeSlug;
-
-            guestListContainer.innerHTML = `
-                <div class="text-center py-10 text-slate-400 text-sm">
-                    <i class="fa-solid fa-spinner fa-spin text-earth-500 text-lg mb-2"></i>
-                    <p>Memuat daftar tamu...</p>
-                </div>
-            `;
-
-            if (isSupabaseConfigured) {
-                const { data, error } = await supabaseClient
-                    .from(TABLE_NAME)
-                    .select("*")
-                    .eq("theme_slug", themeSlug)
-                    .order("created_at", { ascending: false });
-
-                if (error) {
-                    console.error(error);
-                    guestListContainer.innerHTML = `
-                        <div class="bg-red-50 border border-red-200 text-red-700 rounded-xl p-4 text-sm">
-                            Gagal memuat data dari Supabase: ${escapeHtml(error.message)}
-                        </div>
-                    `;
-                    return;
-                }
-                guestsCache = data || [];
-            } else {
-                guestsCache = readLocalGuests(themeSlug);
+        function writeLocal(slug, list) {
+            try {
+                localStorage.setItem(lsKey(slug), JSON.stringify(list));
+            } catch (e) {
+                console.error(e);
             }
-
-            renderGuests();
-        }
-
-        function escapeHtml(str) {
-            return String(str || "")
-                .replace(/&/g, "&")
-                .replace(/</g, "<")
-                .replace(/>/g, ">")
-                .replace(/"/g, """);
         }
 
         function renderGuests() {
-            const q = (searchGuestInput.value || "").trim().toLowerCase();
-            const filtered = guestsCache.filter(item =>
-                (item.guest_name || "").toLowerCase().includes(q) ||
-                (item.guest_phone || "").toLowerCase().includes(q)
-            );
+            if (!guestListContainer) return;
+            const q = ((searchGuestInput && searchGuestInput.value) || "").trim().toLowerCase();
+            const list = guestsCache.filter(function (item) {
+                const n = String(item.guest_name || "").toLowerCase();
+                const p = String(item.guest_phone || "").toLowerCase();
+                return n.indexOf(q) !== -1 || p.indexOf(q) !== -1;
+            });
 
-            countBadge.textContent = `${filtered.length} Tamu`;
+            if (countBadge) countBadge.textContent = list.length + " Tamu";
+            guestListContainer.innerHTML = "";
 
-            if (filtered.length === 0) {
-                guestListContainer.innerHTML = `
-                    <div class="text-center py-12 border border-dashed border-sage-200 rounded-2xl bg-sage-50/40">
-                        <i class="fa-regular fa-address-book text-3xl text-sage-300 mb-3"></i>
-                        <p class="text-sage-800 font-bold text-sm">Belum ada tamu di tema ini</p>
-                        <p class="text-slate-400 text-xs mt-1">Isi nama tamu di sebelah kiri lalu klik "Simpan ke Daftar".</p>
-                    </div>
-                `;
+            if (list.length === 0) {
+                const emptyBox = document.createElement("div");
+                emptyBox.className = "text-center py-12 border border-dashed border-sage-200 rounded-2xl bg-sage-50/40";
+                emptyBox.innerHTML = '<i class="fa-regular fa-address-book text-3xl text-sage-300 mb-3"></i><p class="text-sage-800 font-bold text-sm">Belum ada tamu di tema ini</p><p class="text-slate-400 text-xs mt-1">Isi nama tamu lalu klik "Simpan ke Daftar".</p>';
+                guestListContainer.appendChild(emptyBox);
                 return;
             }
 
-            guestListContainer.innerHTML = filtered.map((item) => {
-                const waUrl = buildWaShareUrl(item.guest_phone, item.wa_message);
-                const statusBadge = item.is_sent
-                    ? `<span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-sage-100 text-sage-700"><i class="fa-solid fa-check mr-1"></i>Terkirim</span>`
-                    : `<span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-earth-100 text-earth-700">Belum Dikirim</span>`;
+            list.forEach(function (item) {
+                if (!guestItemTemplate || !guestItemTemplate.content) return;
+                const node = guestItemTemplate.content.firstElementChild.cloneNode(true);
 
-                return `
-                    <div class="border border-sage-200 rounded-xl p-4 bg-cream/60 hover:border-earth-500 transition flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div class="space-y-1 min-w-0 flex-1">
-                            <div class="flex items-center gap-2 flex-wrap">
-                                <h3 class="font-bold text-sage-900 text-base truncate">${escapeHtml(item.guest_name)}</h3>
-                                ${statusBadge}
-                            </div>
-                            ${item.guest_phone ? `<p class="text-xs text-slate-500"><i class="fa-brands fa-whatsapp text-[#25D366] mr-1"></i>${escapeHtml(item.guest_phone)}</p>` : ""}
-                            <p class="text-xs font-mono text-sage-600 truncate">${escapeHtml(item.guest_url)}</p>
-                        </div>
+                const nameEl = node.querySelector(".guest-name-text");
+                const badgeEl = node.querySelector(".guest-status-badge");
+                const phoneEl = node.querySelector(".guest-phone-text");
+                const urlEl = node.querySelector(".guest-url-text");
+                const copyBtn = node.querySelector(".btn-row-copy");
+                const waBtn = node.querySelector(".btn-row-wa");
+                const delBtn = node.querySelector(".btn-row-delete");
 
-                        <div class="flex items-center gap-2 shrink-0">
-                            <button type="button" onclick="copyText('${encodeURIComponent(item.guest_url)}', 'Link tamu disalin')"
-                                title="Salin Link"
-                                class="px-3 py-2 rounded-lg border border-sage-200 bg-white hover:bg-sage-50 text-sage-800 text-xs font-bold transition">
-                                <i class="fa-regular fa-copy"></i>
-                            </button>
-                            <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer"
-                                onclick="markAsSent('${escapeHtml(String(item.id))}')"
-                                class="px-3.5 py-2 rounded-lg bg-[#25D366] hover:bg-[#1ebd5a] text-white text-xs font-bold transition flex items-center gap-1.5">
-                                <i class="fa-brands fa-whatsapp"></i> Kirim WA
-                            </a>
-                            <button type="button" onclick="deleteGuest('${escapeHtml(String(item.id))}')"
-                                title="Hapus Tamu"
-                                class="px-3 py-2 rounded-lg border border-red-100 bg-white hover:bg-red-50 text-red-500 text-xs font-bold transition">
-                                <i class="fa-regular fa-trash-can"></i>
-                            </button>
-                        </div>
-                    </div>
-                `;
-            }).join("");
+                if (nameEl) nameEl.textContent = item.guest_name || "";
+                if (urlEl) urlEl.textContent = item.guest_url || "";
+
+                if (badgeEl) {
+                    if (item.is_sent) {
+                        badgeEl.textContent = "Terkirim";
+                        badgeEl.className = "guest-status-badge text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-sage-100 text-sage-700";
+                    } else {
+                        badgeEl.textContent = "Belum Dikirim";
+                        badgeEl.className = "guest-status-badge text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-earth-100 text-earth-700";
+                    }
+                }
+
+                if (phoneEl && item.guest_phone) {
+                    phoneEl.textContent = "WA: " + item.guest_phone;
+                    phoneEl.classList.remove("hidden");
+                }
+
+                if (copyBtn) {
+                    copyBtn.addEventListener("click", function () {
+                        if (navigator.clipboard && navigator.clipboard.writeText) {
+                            navigator.clipboard.writeText(item.guest_url || "").then(function () {
+                                showToast("Link tamu disalin");
+                            });
+                        }
+                    });
+                }
+
+                if (waBtn) {
+                    waBtn.href = buildWaUrl(item.guest_phone, item.wa_message || "");
+                    waBtn.addEventListener("click", function () {
+                        markSent(item.id);
+                    });
+                }
+
+                if (delBtn) {
+                    delBtn.addEventListener("click", function () {
+                        removeGuest(item.id);
+                    });
+                }
+
+                guestListContainer.appendChild(node);
+            });
         }
 
-        window.copyText = function (encodedStr, toastMessage) {
-            const text = decodeURIComponent(encodedStr);
-            navigator.clipboard.writeText(text).then(() => {
-                showToast(toastMessage || "Tersalin!");
-            });
-        };
+        async function loadGuests() {
+            const slug = getThemeSlug();
+            if (activeThemeLabel) activeThemeLabel.textContent = slug;
+            if (listThemeName) listThemeName.textContent = slug;
 
-        window.markAsSent = async function (id) {
-            const themeSlug = getCurrentThemeSlug();
-            if (isSupabaseConfigured) {
-                await supabaseClient
-                    .from(TABLE_NAME)
-                    .update({ is_sent: true })
-                    .eq("id", id);
+            if (supabaseClient && !useLocalFallback) {
+                try {
+                    const res = await supabaseClient
+                        .from(TABLE_NAME)
+                        .select("*")
+                        .eq("theme_slug", slug)
+                        .order("created_at", { ascending: false });
+
+                    if (res.error) {
+                        console.warn("Supabase load warning:", res.error.message);
+                        useLocalFallback = true;
+                        setDbStatus("Mode Lokal (Cek Tabel Supabase)");
+                        guestsCache = readLocal(slug);
+                    } else {
+                        setDbStatus("Supabase Terhubung");
+                        guestsCache = res.data || [];
+                    }
+                } catch (err) {
+                    console.warn("Supabase fetch error:", err);
+                    useLocalFallback = true;
+                    setDbStatus("Mode Lokal");
+                    guestsCache = readLocal(slug);
+                }
             } else {
-                const list = readLocalGuests(themeSlug).map(g =>
-                    String(g.id) === String(id) ? { ...g, is_sent: true } : g
-                );
-                writeLocalGuests(themeSlug, list);
+                setDbStatus("Mode Lokal");
+                guestsCache = readLocal(slug);
             }
-            guestsCache = guestsCache.map(g =>
-                String(g.id) === String(id) ? { ...g, is_sent: true } : g
-            );
-            renderGuests();
-        };
 
-        window.deleteGuest = async function (id) {
-            const themeSlug = getCurrentThemeSlug();
-            if (isSupabaseConfigured) {
-                const { error } = await supabaseClient
-                    .from(TABLE_NAME)
-                    .delete()
-                    .eq("id", id);
-                if (error) {
-                    showToast("Gagal menghapus: " + error.message);
+            renderGuests();
+        }
+
+        async function markSent(id) {
+            const slug = getThemeSlug();
+            if (supabaseClient && !useLocalFallback) {
+                await supabaseClient.from(TABLE_NAME).update({ is_sent: true }).eq("id", id);
+            } else {
+                const next = readLocal(slug).map(function (g) {
+                    return String(g.id) === String(id) ? Object.assign({}, g, { is_sent: true }) : g;
+                });
+                writeLocal(slug, next);
+            }
+            guestsCache = guestsCache.map(function (g) {
+                return String(g.id) === String(id) ? Object.assign({}, g, { is_sent: true }) : g;
+            });
+            renderGuests();
+        }
+
+        async function removeGuest(id) {
+            const slug = getThemeSlug();
+            if (supabaseClient && !useLocalFallback) {
+                const res = await supabaseClient.from(TABLE_NAME).delete().eq("id", id);
+                if (res.error) {
+                    showToast("Gagal hapus: " + res.error.message);
                     return;
                 }
             } else {
-                const updated = readLocalGuests(themeSlug).filter(g => String(g.id) !== String(id));
-                writeLocalGuests(themeSlug, updated);
+                const next = readLocal(slug).filter(function (g) {
+                    return String(g.id) !== String(id);
+                });
+                writeLocal(slug, next);
             }
-            guestsCache = guestsCache.filter(g => String(g.id) !== String(id));
+            guestsCache = guestsCache.filter(function (g) {
+                return String(g.id) !== String(id);
+            });
             renderGuests();
-            showToast("Tamu dihapus dari daftar");
-        };
+            showToast("Tamu dihapus");
+        }
 
-        async function saveGuestToDb(markSent = false) {
-            const name = guestNameInput.value.trim();
+        async function saveGuest(markAsSent) {
+            const name = ((guestNameInput && guestNameInput.value) || "").trim();
             if (!name) {
-                guestNameInput.focus();
+                if (guestNameInput) guestNameInput.focus();
                 showToast("Masukkan nama tamu terlebih dahulu");
-                return;
+                return false;
             }
 
-            const themeSlug = getCurrentThemeSlug();
-            const baseUrl = customBaseLink.value.trim() || getDefaultBaseUrlForTheme();
-            const guestUrl = buildGuestUrl(baseUrl, name);
-            const phone = guestPhoneInput.value.trim();
-            const message = buildWaMessage(waTemplate.value, name, guestUrl);
+            const slug = getThemeSlug();
+            const base = ((customBaseLink && customBaseLink.value) || "").trim() || getDefaultBaseUrl();
+            const guestUrl = buildGuestUrl(base, name);
+            const phone = ((guestPhoneInput && guestPhoneInput.value) || "").trim();
+            const msg = buildWaMessage(waTemplate ? waTemplate.value : PRESETS.formal, name, guestUrl);
 
             const payload = {
-                theme_slug: themeSlug,
-                base_url: baseUrl,
+                theme_slug: slug,
+                base_url: base,
                 guest_name: name,
                 guest_phone: phone,
                 guest_url: guestUrl,
-                wa_message: message,
-                is_sent: markSent
+                wa_message: msg,
+                is_sent: Boolean(markAsSent)
             };
 
-            if (isSupabaseConfigured) {
-                const { data, error } = await supabaseClient
-                    .from(TABLE_NAME)
-                    .insert([payload])
-                    .select()
-                    .single();
+            if (supabaseClient && !useLocalFallback) {
+                try {
+                    const res = await supabaseClient
+                        .from(TABLE_NAME)
+                        .insert([payload])
+                        .select()
+                        .single();
 
-                if (error) {
-                    showToast("Gagal simpan ke Supabase: " + error.message);
-                    return;
+                    if (res.error) {
+                        showToast("Gagal simpan Supabase: " + res.error.message);
+                        return false;
+                    }
+                    guestsCache.unshift(res.data);
+                } catch (err) {
+                    showToast("Error jaringan ke Supabase");
+                    return false;
                 }
-                guestsCache.unshift(data);
             } else {
-                const localItem = {
-                    ...payload,
+                const localRow = Object.assign({}, payload, {
                     id: "local-" + Date.now(),
                     created_at: new Date().toISOString()
-                };
-                const existing = readLocalGuests(themeSlug);
-                existing.unshift(localItem);
-                writeLocalGuests(themeSlug, existing);
-                guestsCache.unshift(localItem);
+                });
+                const list = readLocal(slug);
+                list.unshift(localRow);
+                writeLocal(slug, list);
+                guestsCache.unshift(localRow);
             }
 
             renderGuests();
-            showToast(markSent ? "Tamu disimpan & WA dibuka" : "Tamu berhasil disimpan");
+            showToast(markAsSent ? "Tamu disimpan & WA dibuka" : "Tamu disimpan");
+            return true;
         }
 
-        // Event Listeners
-        selectTema.addEventListener("change", () => {
-            if (selectTema.value !== "custom") {
-                customBaseLink.value = getDefaultBaseUrlForTheme();
-            }
-            updateLinkPreview();
-            fetchGuests();
-        });
-
-        customBaseLink.addEventListener("input", updateLinkPreview);
-        guestNameInput.addEventListener("input", updateLinkPreview);
-
-        waPreset.addEventListener("change", () => {
-            waTemplate.value = PRESETS[waPreset.value] || PRESETS.formal;
-        });
-
-        btnCopyLink.addEventListener("click", () => {
-            const link = updateLinkPreview();
-            navigator.clipboard.writeText(link).then(() => {
-                showToast("Hasil link disalin ke clipboard");
+        if (selectTema) {
+            selectTema.addEventListener("change", function () {
+                if (selectTema.value !== "custom" && customBaseLink) {
+                    customBaseLink.value = getDefaultBaseUrl();
+                }
+                updatePreview();
+                loadGuests();
             });
-        });
+        }
+        if (customBaseLink) customBaseLink.addEventListener("input", updatePreview);
+        if (guestNameInput) guestNameInput.addEventListener("input", updatePreview);
+        if (waPreset && waTemplate) {
+            waPreset.addEventListener("change", function () {
+                waTemplate.value = PRESETS[waPreset.value] || PRESETS.formal;
+            });
+        }
+        if (btnCopyLink) {
+            btnCopyLink.addEventListener("click", function () {
+                const link = updatePreview();
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(link).then(function () {
+                        showToast("Hasil link disalin");
+                    });
+                }
+            });
+        }
+        if (btnSaveGuest) {
+            btnSaveGuest.addEventListener("click", function () {
+                saveGuest(false);
+            });
+        }
+        if (btnSendWa) {
+            btnSendWa.addEventListener("click", async function () {
+                const name = ((guestNameInput && guestNameInput.value) || "").trim();
+                if (!name) {
+                    if (guestNameInput) guestNameInput.focus();
+                    showToast("Masukkan nama tamu terlebih dahulu");
+                    return;
+                }
+                const link = updatePreview();
+                const msg = buildWaMessage(waTemplate ? waTemplate.value : PRESETS.formal, name, link);
+                const waUrl = buildWaUrl(guestPhoneInput ? guestPhoneInput.value : "", msg);
+                await saveGuest(true);
+                window.open(waUrl, "_blank", "noopener,noreferrer");
+            });
+        }
+        if (searchGuestInput) {
+            searchGuestInput.addEventListener("input", renderGuests);
+        }
 
-        btnSaveGuest.addEventListener("click", async () => {
-            await saveGuestToDb(false);
-        });
-
-        btnSendWa.addEventListener("click", async () => {
-            const name = guestNameInput.value.trim();
-            if (!name) {
-                guestNameInput.focus();
-                showToast("Masukkan nama tamu terlebih dahulu");
-                return;
-            }
-            const link = updateLinkPreview();
-            const message = buildWaMessage(waTemplate.value, name, link);
-            const waUrl = buildWaShareUrl(guestPhoneInput.value, message);
-
-            await saveGuestToDb(true);
-            window.open(waUrl, "_blank", "noopener,noreferrer");
-        });
-
-        searchGuestInput.addEventListener("input", renderGuests);
-
-        // Inisialisasi awal
-        setDbBadge();
-        waTemplate.value = PRESETS.formal;
-        customBaseLink.value = getDefaultBaseUrlForTheme();
-        updateLinkPreview();
-        fetchGuests();
+        if (waTemplate && !waTemplate.value) {
+            waTemplate.value = PRESETS.formal;
+        }
+        if (customBaseLink && !customBaseLink.value) {
+            customBaseLink.value = getDefaultBaseUrl();
+        }
+        updatePreview();
+        loadGuests();
+    })();
     </script>
 </body>
 </html>
